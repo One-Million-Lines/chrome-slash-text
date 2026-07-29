@@ -1,0 +1,21 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": false,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./*"],
+      "@@/*": ["./*"]
+    }
+  },
+  "include": [
+    ".",
+    ".wxt/wxt.d.ts"
+  ],
+  "exclude": ["node_modules", "dist", ".wxt/**/*.timestamp*"]
+}

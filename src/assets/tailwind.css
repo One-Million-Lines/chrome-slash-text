@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* SlashText theme tokens. Calm, compact productivity UI with one accent. */
+@theme {
+  --color-accent: #4f46e5;
+  --color-accent-soft: #eef2ff;
+  --radius-card: 12px;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family:
+    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--st-surface, #ffffff);
+  color: var(--st-text, #16181d);
+}
+
+/* Theme surfaces driven by a data-theme attribute set from settings. */
+[data-theme='dark'] body,
+[data-theme='dark'] {
+  --st-surface: #1a1b1e;
+  --st-text: #e8e8ea;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] body,
+  [data-theme='system'] {
+    --st-surface: #1a1b1e;
+    --st-text: #e8e8ea;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+/* Respect reduced motion globally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

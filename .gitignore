@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+
+# WXT build output
+dist
+.wxt
+
+# Test artifacts
+coverage
+playwright-report
+test-results
+stats.html
+
+# Release archives (binaries; keep the directory itself)
+release/*.zip
+
+# Editor / OS
+.DS_Store
+*.log
+.idea
+
+# Local env
+.env
+.env.*
+!.env.example
