@@ -1,4 +1,5 @@
 import type { Settings } from '@/src/domain/models';
+import { APP_VERSION } from '@/src/version';
 import { Field, inputClass, Toggle } from './ui';
 import { IconChevronLeft } from './Icons';
 
@@ -142,6 +143,50 @@ export function SettingsView({
           <button onClick={onClearPauses} className="rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
             Clear all temporary pauses
           </button>
+        </Section>
+
+        <Section title="About">
+          <div className="space-y-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-800">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-semibold">SlashText</span>
+              <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] font-semibold text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                v{APP_VERSION}
+              </span>
+            </div>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              SlashText is free and open source. Browse the code, report issues, or contribute on GitHub.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <a
+                href="https://github.com/One-Million-Lines"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://onemillionlines.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+              >
+                OneMillionLines
+              </a>
+            </div>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400">
+              Part of the{' '}
+              <a
+                href="https://onemillionlines.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-blue-600 hover:underline dark:text-blue-400"
+              >
+                OneMillionLines
+              </a>{' '}
+              project. Try all our tools — they're free and open source.
+            </p>
+          </div>
         </Section>
 
         <p className="pb-4 text-center text-[11px] text-neutral-400">
