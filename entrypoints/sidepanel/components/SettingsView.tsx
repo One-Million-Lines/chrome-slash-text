@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import type { Settings } from '@/src/domain/models';
 import { APP_VERSION } from '@/src/version';
 import { Field, inputClass, Toggle } from './ui';
 import { IconChevronLeft } from './Icons';
+
+const FEEDBACK_API_URL = 'https://api.onemillionlines.com/api/extension-feedback';
+type FeedbackType = 'bug' | 'suggestion' | 'praise' | 'other';
 
 const NAMED_DELIMITERS: Array<{ label: string; char: string }> = [
   { label: 'Space', char: ' ' },
@@ -26,6 +30,7 @@ export function SettingsView({
   onClearPauses: () => void;
   onBack: () => void;
 }) {
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const set = (partial: Partial<Settings>) => onSave({ ...settings, ...partial });
 
   const toggleDelimiter = (char: string) => {
@@ -173,6 +178,13 @@ export function SettingsView({
               >
                 OneMillionLines
               </a>
+              <button
+                type="button"
+                onClick={() => setFeedbackOpen(true)}
+                className="rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+              >
+                Feedback
+              </button>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-400">
               Part of the{' '}
@@ -193,6 +205,7 @@ export function SettingsView({
           SlashText stores everything locally. No account, no servers, no tracking.
         </p>
       </div>
+      {feedbackOpen ? <FeedbackModal onClose={() => setFeedbackOpen(false)} /> : null}
     </div>
   );
 }
@@ -211,6 +224,141 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
     <div className="flex items-center justify-between gap-3">
       <span className="text-sm text-neutral-700 dark:text-neutral-300">{label}</span>
       {children}
+    </div>
+  );
+}
+
+function FeedbackModal({ onClose }: { onClose: () => void }) {
+  const [type, setType] = useState<FeedbackType>('bug');
+  const [description, setDescription] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState(false);
+
+  const submit = async () => {
+    const text = description.trim();
+    if (!text) {
+      setError('Please describe your feedback.');
+      return;
+    }
+
+    setSubmitting(true);
+    setError('');
+    try {
+      const response = await fetch(FEEDBACK_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          extension: 'slashtext',
+          version: APP_VERSION,
+          type,
+          description: text,
+          honeypot,
+          timestamp: new Date().toISOString(),
+        }),
+      });
+      if (!response.ok) throw new Error('Request failed');
+      setSuccess(true);
+      setDescription('');
+      setHoneypot('');
+    } catch {
+      setError('Could not send feedback. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-neutral-950/55 p-4"
+      onClick={(event) => {
+        if (event.currentTarget === event.target) onClose();
+      }}
+    >
+      <div className="w-full max-w-sm rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <div className="text-base font-bold">Send feedback</div>
+            <div className="text-xs text-neutral-500 dark:text-neutral-400">Help improve SlashText</div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg px-2 py-1 text-sm text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+          >
+            Close
+          </button>
+        </div>
+
+        {success ? (
+          <p className="mt-4 text-sm text-emerald-600 dark:text-emerald-400">
+            Thanks — your feedback was sent.
+          </p>
+        ) : (
+          <div className="mt-4 space-y-3">
+            <Field label="Feedback type">
+              <select className={inputClass} value={type} onChange={(e) => setType(e.target.value as FeedbackType)}>
+                <option value="bug">Bug report</option>
+                <option value="suggestion">Suggestion</option>
+                <option value="praise">Praise</option>
+                <option value="other">Other</option>
+              </select>
+            </Field>
+            <Field label="Description">
+              <textarea
+                className={`${inputClass} min-h-28 resize-y`}
+                placeholder="Describe your feedback…"
+                maxLength={2000}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+            </Field>
+            <label className="absolute left-[-9999px] h-0 overflow-hidden opacity-0" aria-hidden="true">
+              Leave this empty
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
+            </label>
+            {error ? <p className="text-xs text-red-600 dark:text-red-400">{error}</p> : null}
+          </div>
+        )}
+
+        <div className="mt-4 flex justify-end gap-2">
+          {success ? (
+            <button
+              type="button"
+              onClick={onClose}
+              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-500"
+            >
+              Done
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={submitting}
+                className="rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-semibold hover:bg-neutral-200 disabled:opacity-50 dark:bg-neutral-800 dark:hover:bg-neutral-700"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={submit}
+                disabled={submitting}
+                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
+              >
+                {submitting ? 'Sending…' : 'Send feedback'}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
