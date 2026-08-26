@@ -1,0 +1,1007 @@
+{
+  "extName": {
+    "message": "SlashText – Texterweiterung & Snippets"
+  },
+  "extShortName": {
+    "message": "SlashText"
+  },
+  "extDesc": {
+    "message": "Speichere wiederverwendbare Textbausteine und füge sie überall mit einem Slash-Launcher ein. Lokal, privat, offline."
+  },
+  "actionTitle": {
+    "message": "SlashText öffnen"
+  },
+  "cmdOpenSnippetSearch": {
+    "message": "Snippet-Suche öffnen"
+  },
+  "contextMenuSaveSelection": {
+    "message": "Markierten Text als Snippet speichern"
+  },
+  "contextMenuOpenSearch": {
+    "message": "Snippet-Suche öffnen"
+  },
+  "commonBack": {
+    "message": "Zurück"
+  },
+  "commonBackToList": {
+    "message": "Zurück zur Liste"
+  },
+  "commonCancel": {
+    "message": "Abbrechen"
+  },
+  "commonClose": {
+    "message": "Schließen"
+  },
+  "commonConfirm": {
+    "message": "Bestätigen"
+  },
+  "commonDelete": {
+    "message": "Löschen"
+  },
+  "commonDiscard": {
+    "message": "Verwerfen"
+  },
+  "commonDone": {
+    "message": "Fertig"
+  },
+  "commonDuplicate": {
+    "message": "Duplizieren"
+  },
+  "commonRemove": {
+    "message": "Entfernen"
+  },
+  "commonSave": {
+    "message": "Speichern"
+  },
+  "commonInsert": {
+    "message": "Einfügen"
+  },
+  "commonEnabled": {
+    "message": "Aktiviert"
+  },
+  "commonFavorite": {
+    "message": "Favorit"
+  },
+  "commonUnfavorite": {
+    "message": "Favorit entfernen"
+  },
+  "commonRich": {
+    "message": "formatiert"
+  },
+  "commonUntitled": {
+    "message": "Ohne Titel"
+  },
+  "commonAllSites": {
+    "message": "Alle Websites"
+  },
+  "commonNone": {
+    "message": "Keine."
+  },
+  "commonLoading": {
+    "message": "Laden…"
+  },
+  "commonColumn": {
+    "message": "Spalte $1"
+  },
+  "commonOption1": {
+    "message": "Auswahl 1"
+  },
+  "commonField": {
+    "message": "Feld $1"
+  },
+  "toastSnippetSaved": {
+    "message": "Snippet gespeichert."
+  },
+  "toastSnippetDeleted": {
+    "message": "Snippet gelöscht."
+  },
+  "toastSnippetDuplicated": {
+    "message": "Snippet dupliziert."
+  },
+  "toastClearedTemporaryPauses": {
+    "message": "Temporäre Pausen gelöscht."
+  },
+  "confirmDeleteSnippetTitle": {
+    "message": "Snippet löschen?"
+  },
+  "confirmDeleteSnippetMessage": {
+    "message": "Dieses Snippet wird dauerhaft entfernt. Das kann nicht rückgängig gemacht werden."
+  },
+  "confirmDiscardChangesTitle": {
+    "message": "Änderungen verwerfen?"
+  },
+  "confirmDiscardChangesMessage": {
+    "message": "Du hast ungespeicherte Änderungen. Ohne Speichern verlassen?"
+  },
+  "onboardingDemoEmailGreeting": {
+    "message": "E-Mail-Begrüßung"
+  },
+  "onboardingDemoEmailPreview": {
+    "message": "Hallo, danke für deine Nachricht."
+  },
+  "onboardingDemoSignature": {
+    "message": "Signatur"
+  },
+  "onboardingDemoSignaturePreview": {
+    "message": "Viele Grüße, Alex"
+  },
+  "onboardingDemoCurrentDate": {
+    "message": "Aktuelles Datum"
+  },
+  "onboardingDemoInitialText": {
+    "message": "Tippe einen Schrägstrich zum Ausprobieren:  "
+  },
+  "onboardingDemoAria": {
+    "message": "Interaktives Demo-Feld"
+  },
+  "onboardingTagline": {
+    "message": "Weniger tippen, ohne deine Texte einem anderen Dienst zu geben."
+  },
+  "onboardingPrivacyTitle": {
+    "message": "100 % lokal & privat"
+  },
+  "onboardingPrivacySnippetStorage": {
+    "message": "Jedes Snippet und jede Einstellung wird nur in deinem Browser gespeichert."
+  },
+  "onboardingPrivacyNoAccount": {
+    "message": "Kein Konto, keine Server, keine Analysen, kein Tracking — niemals."
+  },
+  "onboardingPrivacyCursor": {
+    "message": "Die Erweiterung liest nur einen kleinen Bereich um den Cursor, um Kürzel zu erkennen, und zeichnet nie auf, was du tippst."
+  },
+  "onboardingPrivacyAccess": {
+    "message": "Der Seitenzugriff wird ausschließlich genutzt, um deine Snippets dort einzufügen, wo du es möchtest."
+  },
+  "onboardingTryTitle": {
+    "message": "Slash-Launcher ausprobieren"
+  },
+  "onboardingTryInstruction": {
+    "message": "Klicke in das Feld, tippe / und verwende dann die Pfeiltasten und Eingabe."
+  },
+  "onboardingStarterTitle": {
+    "message": "Mit ein paar Snippets starten"
+  },
+  "onboardingStarterDescription": {
+    "message": "Sie werden mit der Erweiterung geliefert und erst gespeichert, wenn du sie installieren möchtest."
+  },
+  "onboardingInstalled": {
+    "message": "✓ Installiert"
+  },
+  "onboardingInstallOne": {
+    "message": "1 Snippet installieren"
+  },
+  "onboardingInstallMany": {
+    "message": "$1 Snippets installieren"
+  },
+  "onboardingOpenSlashText": {
+    "message": "SlashText öffnen"
+  },
+  "onboardingGoodToKnowTitle": {
+    "message": "Gut zu wissen"
+  },
+  "onboardingGoodPages": {
+    "message": "SlashText funktioniert auf normalen Webseiten. Browserseiten wie chrome://, der Chrome Web Store und Seiten anderer Erweiterungen sind für alle Erweiterungen tabu."
+  },
+  "onboardingGoodSensitive": {
+    "message": "Es aktiviert sich nie in Passwort-, Zahlungs- oder Einmalcode-Feldern."
+  },
+  "onboardingGoodImport": {
+    "message": "Du hast bereits Snippets anderswo? Öffne SlashText → Backup & Daten, um JSON oder CSV zu importieren."
+  },
+  "onboardingFooter": {
+    "message": "Open Source · MIT-Lizenz · Funktioniert vollständig offline"
+  },
+  "launcherAriaLabel": {
+    "message": "Snippet-Launcher"
+  },
+  "launcherNavigate": {
+    "message": "navigieren"
+  },
+  "launcherInsert": {
+    "message": "einfügen"
+  },
+  "launcherClose": {
+    "message": "schließen"
+  },
+  "launcherNoSnippetsFound": {
+    "message": "Keine Snippets gefunden"
+  },
+  "launcherBadgeFavorite": {
+    "message": "Favorit"
+  },
+  "launcherBadgeRichText": {
+    "message": "Formatierter Text"
+  },
+  "launcherBadgeHasFields": {
+    "message": "Hat Ausfüllfelder"
+  },
+  "launcherBadgeSiteSpecific": {
+    "message": "Website-spezifisch"
+  },
+  "fillFormAriaLabel": {
+    "message": "$1 ausfüllen"
+  },
+  "fillFormDefaultTitle": {
+    "message": "Snippet vervollständigen"
+  },
+  "fillFormSubtitle": {
+    "message": "Fülle die Felder unten aus und füge dann ein."
+  },
+  "fillFormShortcutHint": {
+    "message": "Eingabe zum Einfügen · Esc zum Abbrechen"
+  },
+  "fillFormRequiredError": {
+    "message": "Dieses Feld ist erforderlich."
+  },
+  "notifyFormattedBlocked": {
+    "message": "Dieser Editor hat formatiertes Einfügen blockiert. Stattdessen wurde reiner Text eingefügt."
+  },
+  "notifyInsertionFailed": {
+    "message": "Das Snippet konnte nicht eingefügt werden. Dein Kürzeltext blieb unverändert."
+  },
+  "librarySiteControls": {
+    "message": "Website-Steuerung"
+  },
+  "libraryBackupData": {
+    "message": "Backup & Daten"
+  },
+  "librarySettings": {
+    "message": "Einstellungen"
+  },
+  "librarySearchPlaceholder": {
+    "message": "Snippets suchen…"
+  },
+  "librarySearchAria": {
+    "message": "Snippets suchen"
+  },
+  "libraryNew": {
+    "message": "Neu"
+  },
+  "libraryStatusAll": {
+    "message": "alle"
+  },
+  "libraryStatusFavorites": {
+    "message": "Favoriten"
+  },
+  "libraryStatusDisabled": {
+    "message": "deaktiviert"
+  },
+  "libraryHideFilters": {
+    "message": "Filter ausblenden"
+  },
+  "libraryMoreFilters": {
+    "message": "Mehr Filter"
+  },
+  "libraryAllFolders": {
+    "message": "Alle Ordner"
+  },
+  "libraryAllTags": {
+    "message": "Alle Tags"
+  },
+  "libraryAnyScope": {
+    "message": "Beliebiger Bereich"
+  },
+  "libraryGlobalOnly": {
+    "message": "Nur global"
+  },
+  "librarySiteSpecific": {
+    "message": "Website-spezifisch"
+  },
+  "libraryAnyFormat": {
+    "message": "Beliebiges Format"
+  },
+  "libraryPlain": {
+    "message": "Einfach"
+  },
+  "libraryRich": {
+    "message": "Formatiert"
+  },
+  "librarySortName": {
+    "message": "Sortieren: Name"
+  },
+  "librarySortUpdated": {
+    "message": "Sortieren: Kürzlich aktualisiert"
+  },
+  "librarySortShortcut": {
+    "message": "Sortieren: Kürzel"
+  },
+  "libraryHasFields": {
+    "message": "Hat Ausfüllfelder"
+  },
+  "libraryNoFilterMatches": {
+    "message": "Keine Snippets entsprechen deinen Filtern."
+  },
+  "libraryNoSnippetsYet": {
+    "message": "Noch keine Snippets."
+  },
+  "libraryCreateFirst": {
+    "message": "Erstelle dein erstes Snippet"
+  },
+  "fieldsNoFields": {
+    "message": "Keine Ausfüllfelder. Füge eines hinzu oder verweise im Inhalt auf ein Feld mit"
+  },
+  "fieldsTextField": {
+    "message": "Textfeld"
+  },
+  "fieldsDropdown": {
+    "message": "Auswahlliste"
+  },
+  "fieldsRemoveField": {
+    "message": "Feld entfernen"
+  },
+  "fieldsKey": {
+    "message": "Schlüssel"
+  },
+  "fieldsLabel": {
+    "message": "Beschriftung"
+  },
+  "fieldsOptions": {
+    "message": "Optionen (eine pro Zeile)"
+  },
+  "fieldsPlaceholder": {
+    "message": "Platzhalter"
+  },
+  "fieldsRequired": {
+    "message": "Erforderlich"
+  },
+  "fieldsMultiline": {
+    "message": "Mehrzeilig"
+  },
+  "fieldsDefaultTextLabel": {
+    "message": "Feld $1"
+  },
+  "fieldsDefaultOptionLabel": {
+    "message": "Auswahl 1"
+  },
+  "richEditorSnippetContent": {
+    "message": "Snippet-Inhalt"
+  },
+  "richEditorFormatting": {
+    "message": "Formatierung"
+  },
+  "richEditorLinkPrompt": {
+    "message": "Link-URL (http, https oder mailto):"
+  },
+  "richEditorInvalidLink": {
+    "message": "Nur http-, https- und mailto-Links sind erlaubt."
+  },
+  "richEditorBold": {
+    "message": "Fett"
+  },
+  "richEditorItalic": {
+    "message": "Kursiv"
+  },
+  "richEditorUnderline": {
+    "message": "Unterstrichen"
+  },
+  "richEditorStrikethrough": {
+    "message": "Durchgestrichen"
+  },
+  "richEditorInlineCode": {
+    "message": "Inline-Code"
+  },
+  "richEditorBulletList": {
+    "message": "Aufzählungsliste"
+  },
+  "richEditorBulletListButton": {
+    "message": "• Liste"
+  },
+  "richEditorNumberedList": {
+    "message": "Nummerierte Liste"
+  },
+  "richEditorNumberedListButton": {
+    "message": "1. Liste"
+  },
+  "richEditorCodeBlock": {
+    "message": "Codeblock"
+  },
+  "richEditorCodeBlockButton": {
+    "message": "Quellcode"
+  },
+  "richEditorLink": {
+    "message": "Verknüpfung"
+  },
+  "settingsTitle": {
+    "message": "Einstellungen"
+  },
+  "settingsGeneral": {
+    "message": "Allgemein"
+  },
+  "settingsEnableEverywhere": {
+    "message": "SlashText überall aktivieren"
+  },
+  "settingsEnableGlobally": {
+    "message": "Global aktivieren"
+  },
+  "settingsLauncherCharacter": {
+    "message": "Launcher-Zeichen"
+  },
+  "settingsLauncherCharacterHint": {
+    "message": "Die Taste, die den Launcher öffnet. Standard ist /."
+  },
+  "settingsOpenEmpty": {
+    "message": "Launcher bei leerer Suche öffnen"
+  },
+  "settingsOpenEmptyToggle": {
+    "message": "Bei leerer Suche öffnen"
+  },
+  "settingsChooseTab": {
+    "message": "Ergebnis mit Tab wählen"
+  },
+  "settingsSelectTab": {
+    "message": "Mit Tab auswählen"
+  },
+  "settingsTheme": {
+    "message": "Design"
+  },
+  "settingsThemeSystem": {
+    "message": "Systemmodus"
+  },
+  "settingsThemeLight": {
+    "message": "Hell"
+  },
+  "settingsThemeDark": {
+    "message": "Dunkel"
+  },
+  "settingsDensity": {
+    "message": "Dichte"
+  },
+  "settingsDensityComfortable": {
+    "message": "Komfortabel"
+  },
+  "settingsDensityCompact": {
+    "message": "Kompakt"
+  },
+  "settingsLocale": {
+    "message": "Gebietsschema"
+  },
+  "settingsLocaleHint": {
+    "message": "Leer = Browserstandard"
+  },
+  "settingsTimezone": {
+    "message": "Zeitzone"
+  },
+  "settingsTimezoneHint": {
+    "message": "Leer = System"
+  },
+  "settingsDirectExpansion": {
+    "message": "Direkte Erweiterung"
+  },
+  "settingsDefaultExpansion": {
+    "message": "Standard-Erweiterungsmodus für neue Snippets"
+  },
+  "settingsExpansionLauncher": {
+    "message": "Nur Launcher"
+  },
+  "settingsExpansionLauncherTyped": {
+    "message": "Nur Launcher (/ tippen)"
+  },
+  "settingsExpansionDelimiter": {
+    "message": "Trennzeichen"
+  },
+  "settingsExpansionDelimiterTyped": {
+    "message": "Trennzeichen (Kürzel + Leerzeichen)"
+  },
+  "settingsExpansionImmediate": {
+    "message": "Sofort"
+  },
+  "settingsExpansionImmediateAdvanced": {
+    "message": "Sofort (erweitert)"
+  },
+  "settingsDelimiters": {
+    "message": "Trennzeichen"
+  },
+  "settingsDelimiterSpace": {
+    "message": "Leerzeichen"
+  },
+  "settingsDelimiterEnter": {
+    "message": "Eingabe"
+  },
+  "settingsDelimiterTab": {
+    "message": "Tabulator"
+  },
+  "settingsDelimiterPeriod": {
+    "message": "Punkt ."
+  },
+  "settingsDelimiterComma": {
+    "message": "Komma ,"
+  },
+  "settingsDelimiterSemicolon": {
+    "message": "Semikolon ;"
+  },
+  "settingsDelimiterColon": {
+    "message": "Doppelpunkt :"
+  },
+  "settingsDelimiterExclamation": {
+    "message": "Ausrufezeichen !"
+  },
+  "settingsDelimiterQuestion": {
+    "message": "Fragezeichen ?"
+  },
+  "settingsPreserveDelimiter": {
+    "message": "Trennzeichen nach Erweiterung beibehalten"
+  },
+  "settingsPreserveDelimiterToggle": {
+    "message": "Trennzeichen behalten"
+  },
+  "settingsPreserveTab": {
+    "message": "Tab nach Erweiterung beibehalten"
+  },
+  "settingsPreserveTabToggle": {
+    "message": "Tab behalten"
+  },
+  "settingsCaseSensitiveNew": {
+    "message": "Neue Snippets beachten Groß-/Kleinschreibung"
+  },
+  "settingsCaseSensitiveDefault": {
+    "message": "Standard: Groß-/Kleinschreibung"
+  },
+  "settingsPrivacySites": {
+    "message": "Datenschutz & Websites"
+  },
+  "settingsDisableTelephone": {
+    "message": "In Telefonfeldern deaktivieren"
+  },
+  "settingsDisableEmailAddress": {
+    "message": "In E-Mail-Adressfeldern deaktivieren"
+  },
+  "settingsDisableEmailFields": {
+    "message": "In E-Mail-Feldern deaktivieren"
+  },
+  "settingsDisableNumeric": {
+    "message": "In Zahlenfeldern deaktivieren"
+  },
+  "settingsDisabledSites": {
+    "message": "Dauerhaft deaktivierte Websites"
+  },
+  "settingsDisabledSitesEmpty": {
+    "message": "Keine. Nutze „Website-Steuerung“, um die aktuelle Website zu deaktivieren."
+  },
+  "settingsReenableHost": {
+    "message": "$1 wieder aktivieren"
+  },
+  "settingsClearPauses": {
+    "message": "Alle temporären Pausen löschen"
+  },
+  "settingsAbout": {
+    "message": "Info"
+  },
+  "settingsAboutDescription": {
+    "message": "SlashText ist kostenlos und Open Source. Sieh dir den Code an, melde Probleme oder trage auf GitHub bei."
+  },
+  "settingsFeedback": {
+    "message": "Rückmeldung"
+  },
+  "settingsProjectPrefix": {
+    "message": "Teil des Projekts"
+  },
+  "settingsProjectSuffix": {
+    "message": "Probiere alle unsere Tools aus — sie sind kostenlos und Open Source."
+  },
+  "settingsLocalFooter": {
+    "message": "SlashText speichert alles lokal. Kein Konto, keine Server, kein Tracking."
+  },
+  "feedbackTitle": {
+    "message": "Feedback senden"
+  },
+  "feedbackSubtitle": {
+    "message": "Hilf mit, SlashText zu verbessern"
+  },
+  "feedbackSuccess": {
+    "message": "Danke — dein Feedback wurde gesendet."
+  },
+  "feedbackType": {
+    "message": "Feedback-Typ"
+  },
+  "feedbackBug": {
+    "message": "Fehlerbericht"
+  },
+  "feedbackSuggestion": {
+    "message": "Vorschlag"
+  },
+  "feedbackPraise": {
+    "message": "Lob"
+  },
+  "feedbackOther": {
+    "message": "Sonstiges"
+  },
+  "feedbackDescription": {
+    "message": "Beschreibung"
+  },
+  "feedbackPlaceholder": {
+    "message": "Beschreibe dein Feedback…"
+  },
+  "feedbackHoneypot": {
+    "message": "Dieses Feld leer lassen"
+  },
+  "feedbackRequired": {
+    "message": "Bitte beschreibe dein Feedback."
+  },
+  "feedbackRequestFailed": {
+    "message": "Anfrage fehlgeschlagen"
+  },
+  "feedbackSendFailed": {
+    "message": "Feedback konnte nicht gesendet werden. Bitte versuche es erneut."
+  },
+  "feedbackSending": {
+    "message": "Wird gesendet…"
+  },
+  "feedbackSend": {
+    "message": "Feedback senden"
+  },
+  "siteTitle": {
+    "message": "Website-Steuerung"
+  },
+  "siteOpenWebsite": {
+    "message": "Öffne einen Website-Tab, um SlashText für diese Website zu steuern. Browserseiten wie chrome:// werden nicht unterstützt."
+  },
+  "siteCurrentSite": {
+    "message": "Aktuelle Website"
+  },
+  "sitePauseSession": {
+    "message": "Für diese Sitzung pausieren"
+  },
+  "sitePauseDescription": {
+    "message": "Temporär. Wird beim Schließen des Browsers gelöscht."
+  },
+  "sitePauseToggle": {
+    "message": "Für Sitzung pausieren"
+  },
+  "siteDisablePermanent": {
+    "message": "Hier dauerhaft deaktivieren"
+  },
+  "siteDisableDescription": {
+    "message": "Überschreibt alle Snippets auf $1."
+  },
+  "siteDisableToggle": {
+    "message": "Auf dieser Website deaktivieren"
+  },
+  "toastPausedSession": {
+    "message": "Für diese Sitzung pausiert."
+  },
+  "toastResumed": {
+    "message": "Fortgesetzt."
+  },
+  "toastDisabledSite": {
+    "message": "Auf dieser Website deaktiviert."
+  },
+  "toastEnabledSite": {
+    "message": "Auf dieser Website aktiviert."
+  },
+  "dataTitle": {
+    "message": "Backup & Daten"
+  },
+  "dataStorage": {
+    "message": "Speicher"
+  },
+  "dataKbUsed": {
+    "message": "$1 KB verwendet ($2 %)"
+  },
+  "dataNearlyFull": {
+    "message": " — fast voll. Exportiere ein Backup oder entferne große Snippets."
+  },
+  "dataJsonBackup": {
+    "message": "JSON-Backup"
+  },
+  "dataExportJson": {
+    "message": "JSON exportieren"
+  },
+  "dataImportJson": {
+    "message": "JSON importieren"
+  },
+  "dataPreviewCounts": {
+    "message": "$1 Snippets, $2 Ordner, $3 Tags."
+  },
+  "dataConflictCount": {
+    "message": "$1 Konflikt(e)."
+  },
+  "dataOnConflict": {
+    "message": "Bei Konflikt:"
+  },
+  "dataKeepExisting": {
+    "message": "Vorhandenes behalten"
+  },
+  "dataReplaceExisting": {
+    "message": "Vorhandenes ersetzen"
+  },
+  "dataImportAsCopy": {
+    "message": "Als Kopie importieren"
+  },
+  "dataAlsoImportSettings": {
+    "message": "Einstellungen ebenfalls importieren"
+  },
+  "dataApplyImport": {
+    "message": "Import anwenden"
+  },
+  "dataCsvTitle": {
+    "message": "CSV (Migration aus anderen Tools)"
+  },
+  "dataExportCsv": {
+    "message": "CSV exportieren"
+  },
+  "dataImportCsv": {
+    "message": "CSV importieren"
+  },
+  "dataColumns": {
+    "message": "Spalten: $1"
+  },
+  "dataFirstRowHeader": {
+    "message": "Erste Zeile ist eine Kopfzeile"
+  },
+  "dataColumnName": {
+    "message": "Name"
+  },
+  "dataColumnShortcut": {
+    "message": "Kürzel"
+  },
+  "dataColumnContent": {
+    "message": "Inhalt"
+  },
+  "dataColumnFolder": {
+    "message": "Ordner"
+  },
+  "dataColumnTags": {
+    "message": "Schlagwörter"
+  },
+  "dataColumnDomains": {
+    "message": "Domains"
+  },
+  "dataPreviewRows": {
+    "message": "Vorschau: $1 Zeile(n) zum Importieren."
+  },
+  "dataImportRows": {
+    "message": "Zeilen importieren"
+  },
+  "dataDangerZone": {
+    "message": "Gefahrenbereich"
+  },
+  "dataResetInstruction": {
+    "message": "Tippe RESET, um alle Snippets, Ordner, Tags und Einstellungen zu löschen. Das kann nicht rückgängig gemacht werden und erstellt kein Remote-Backup."
+  },
+  "dataResetPlaceholder": {
+    "message": "RESET"
+  },
+  "dataResetAria": {
+    "message": "RESET zur Bestätigung eingeben"
+  },
+  "dataResetAll": {
+    "message": "Alle Daten zurücksetzen"
+  },
+  "toastBackupExported": {
+    "message": "Backup exportiert."
+  },
+  "toastImportedSnippets": {
+    "message": "$1 Snippet(s) importiert."
+  },
+  "toastCsvExported": {
+    "message": "CSV exportiert."
+  },
+  "toastCsvTooLarge": {
+    "message": "CSV-Datei ist zu groß (Limit 5 MB)."
+  },
+  "toastNoCsvRows": {
+    "message": "Keine Zeilen in der CSV gefunden."
+  },
+  "toastImportedCsv": {
+    "message": "$1 Snippet(s) importiert$2."
+  },
+  "toastSkippedCsv": {
+    "message": ", $1 übersprungen"
+  },
+  "toastAllDataReset": {
+    "message": "Alle Daten wurden zurückgesetzt."
+  },
+  "backupFileTooLarge": {
+    "message": "Backup-Datei ist zu groß (Limit 10 MB)."
+  },
+  "backupInvalidJson": {
+    "message": "Datei ist kein gültiges JSON."
+  },
+  "backupInvalid": {
+    "message": "Backup ist ungültig ($1 Problem$2)."
+  },
+  "backupInvalidPlural": {
+    "message": "e"
+  },
+  "snippetNew": {
+    "message": "Neues Snippet"
+  },
+  "snippetEdit": {
+    "message": "Snippet bearbeiten"
+  },
+  "snippetName": {
+    "message": "Bezeichnung"
+  },
+  "snippetNamePlaceholder": {
+    "message": "E-Mail-Begrüßung"
+  },
+  "snippetShortcut": {
+    "message": "Kürzel"
+  },
+  "snippetShortcutHint": {
+    "message": "Optional. Keine Leerzeichen."
+  },
+  "snippetShortcutPlaceholder": {
+    "message": ";signatur"
+  },
+  "snippetShortcutConflict": {
+    "message": "Dieses Kürzel kollidiert mit einem anderen aktivierten Snippet auf überschneidenden Websites."
+  },
+  "snippetExpansion": {
+    "message": "Erweiterung"
+  },
+  "snippetCaseSensitive": {
+    "message": "Groß-/Kleinschreibung beachten"
+  },
+  "snippetContent": {
+    "message": "Inhalt"
+  },
+  "snippetContentPlaceholder": {
+    "message": "Hallo {{input:first_name}}, danke für deine Nachricht.{{cursor}}"
+  },
+  "snippetFillFields": {
+    "message": "Ausfüllfelder"
+  },
+  "snippetFolder": {
+    "message": "Ordner"
+  },
+  "snippetNewFolderPrompt": {
+    "message": "Name des neuen Ordners:"
+  },
+  "snippetUnfiled": {
+    "message": "Nicht abgelegt"
+  },
+  "snippetNewFolder": {
+    "message": "+ Neuer Ordner…"
+  },
+  "snippetScope": {
+    "message": "Bereich"
+  },
+  "snippetSpecificSites": {
+    "message": "Bestimmte Websites"
+  },
+  "snippetSites": {
+    "message": "Websites"
+  },
+  "snippetRemoveHost": {
+    "message": "$1 entfernen"
+  },
+  "snippetNoSites": {
+    "message": "Noch keine Websites hinzugefügt."
+  },
+  "snippetDomainPlaceholder": {
+    "message": "example.com oder *.example.com — Eingabe drücken"
+  },
+  "snippetTags": {
+    "message": "Schlagwörter"
+  },
+  "snippetNewTagPrompt": {
+    "message": "Name des neuen Tags:"
+  },
+  "snippetTagButton": {
+    "message": "+ Schlagwort"
+  },
+  "snippetOneCursorAllowed": {
+    "message": "Nur ein {{cursor}}-Token ist erlaubt."
+  },
+  "tokenMenuInsert": {
+    "message": "Token einfügen"
+  },
+  "tokenGroupDynamic": {
+    "message": "Dynamisch"
+  },
+  "tokenCursorPosition": {
+    "message": "Cursorposition"
+  },
+  "tokenSelectedText": {
+    "message": "Ausgewählter Text"
+  },
+  "tokenGroupDateTime": {
+    "message": "Datum & Uhrzeit"
+  },
+  "tokenDateYmd": {
+    "message": "Datum (YYYY-MM-DD)"
+  },
+  "tokenTimeHm": {
+    "message": "Uhrzeit (HH:mm)"
+  },
+  "tokenDateTime": {
+    "message": "Datum & Uhrzeit"
+  },
+  "tokenGroupPage": {
+    "message": "Seite"
+  },
+  "tokenPageTitle": {
+    "message": "Seitentitel"
+  },
+  "tokenPageUrl": {
+    "message": "Seiten-URL"
+  },
+  "tokenGroupFillIn": {
+    "message": "Ausfüllen"
+  },
+  "tokenTextField": {
+    "message": "Textfeld"
+  },
+  "tokenDropdownField": {
+    "message": "Dropdown-Feld"
+  },
+  "tokenGroupNested": {
+    "message": "Verschachtelt"
+  },
+  "tokenInsertSnippetShortcut": {
+    "message": "Snippet per Kürzel einfügen"
+  },
+  "starterEmailGreetingName": {
+    "message": "E-Mail-Begrüßung"
+  },
+  "starterEmailGreetingText": {
+    "message": "Hallo {{input:first_name}},\n\ndanke für deine Nachricht. {{cursor}}"
+  },
+  "starterSignatureName": {
+    "message": "Signatur"
+  },
+  "starterSignatureText": {
+    "message": "Viele Grüße,\n{{input:your_name}}\n{{input:title}}"
+  },
+  "starterSupportAckName": {
+    "message": "Support-Bestätigung"
+  },
+  "starterSupportAckText": {
+    "message": "Danke für deine Nachricht! Wir haben deine Anfrage erhalten und melden uns innerhalb eines Werktags.{{cursor}}"
+  },
+  "starterMeetingLinkName": {
+    "message": "Meeting-Link"
+  },
+  "starterMeetingLinkText": {
+    "message": "Hier kannst du einen passenden Termin buchen: {{input:calendar_link}}"
+  },
+  "starterCurrentDateName": {
+    "message": "Aktuelles Datum"
+  },
+  "starterFirstNameLabel": {
+    "message": "Vorname"
+  },
+  "starterYourNameLabel": {
+    "message": "Dein Name"
+  },
+  "starterTitleLabel": {
+    "message": "Titel"
+  },
+  "starterCalendarLinkLabel": {
+    "message": "Kalenderlink"
+  },
+  "schemaFieldKey": {
+    "message": "Der Feldschlüssel muss [a-z][a-z0-9_]{0,39} entsprechen"
+  },
+  "schemaShortcutWhitespace": {
+    "message": "Das Kürzel darf keine Leerzeichen enthalten"
+  },
+  "schemaShortcutSlash": {
+    "message": "Das Kürzel darf nicht „/“ sein"
+  },
+  "schemaInvalidDomain": {
+    "message": "Ungültiges Domainmuster"
+  },
+  "schemaSnippetRequiresContent": {
+    "message": "Das Snippet benötigt Inhalt oder mindestens ein Feld"
+  },
+  "tokenNestedExceed": {
+    "message": "Verschachtelte Snippets überschreiten $1 Ebenen"
+  },
+  "tokenMissingNested": {
+    "message": "Verschachteltes Snippet fehlt: $1"
+  },
+  "tokenCircularNested": {
+    "message": "Zirkulärer Verweis auf verschachteltes Snippet: $1"
+  },
+  "snippetCopySuffix": {
+    "message": "Kopie"
+  },
+  "onboardingPageTitle": {
+    "message": "Willkommen bei SlashText"
+  },
+  "csvImportedSnippetName": {
+    "message": "Importiertes Snippet"
+  }
+}

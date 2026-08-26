@@ -4,6 +4,7 @@ import { actions } from '@/src/ui/actions';
 import { applyTheme } from '@/src/ui/theme';
 import { createSnippet, createFolder, createTag, duplicateSnippet } from '@/src/ui/factories';
 import { DEFAULT_FILTERS, type SnippetFilters } from '@/src/ui/search';
+import { t } from '@/src/utils/i18n';
 import type { Settings, Snippet } from '@/src/domain/models';
 import { ToastProvider, useToasts } from './components/Toasts';
 import { LibraryView } from './components/LibraryView';
@@ -61,7 +62,7 @@ function Shell() {
     await actions.saveSnippet(snippet);
     setDirty(false);
     setEditing(snippet);
-    notify('Snippet saved.', 'success');
+    notify(t('toastSnippetSaved'), 'success');
     setView('list');
   };
 
@@ -70,14 +71,14 @@ function Shell() {
     setConfirmDelete(null);
     setDirty(false);
     setView('list');
-    notify('Snippet deleted.', 'info');
+    notify(t('toastSnippetDeleted'), 'info');
   };
 
   const handleDuplicate = async (snippet: Snippet) => {
     const copy = duplicateSnippet(snippet);
     await actions.saveSnippet(copy);
     openEditor(copy);
-    notify('Snippet duplicated.', 'success');
+    notify(t('toastSnippetDuplicated'), 'success');
   };
 
   const createFolderAction = async (name: string): Promise<string> => {
@@ -137,7 +138,7 @@ function Shell() {
         <SettingsView
           settings={library.settings}
           onSave={saveSettings}
-          onClearPauses={() => void actions.clearPauses().then(() => notify('Cleared temporary pauses.', 'info'))}
+          onClearPauses={() => void actions.clearPauses().then(() => notify(t('toastClearedTemporaryPauses'), 'info'))}
           onBack={() => setView('list')}
         />
       )}
@@ -160,9 +161,9 @@ function Shell() {
 
       {confirmDelete && (
         <ConfirmDialog
-          title="Delete snippet?"
-          message="This snippet will be permanently removed. This cannot be undone."
-          confirmLabel="Delete"
+          title={t('confirmDeleteSnippetTitle')}
+          message={t('confirmDeleteSnippetMessage')}
+          confirmLabel={t('commonDelete')}
           danger
           onConfirm={() => handleDelete(confirmDelete)}
           onCancel={() => setConfirmDelete(null)}
@@ -171,9 +172,9 @@ function Shell() {
 
       {pendingNav && (
         <ConfirmDialog
-          title="Discard changes?"
-          message="You have unsaved changes. Leave without saving?"
-          confirmLabel="Discard"
+          title={t('confirmDiscardChangesTitle')}
+          message={t('confirmDiscardChangesMessage')}
+          confirmLabel={t('commonDiscard')}
           danger
           onConfirm={() => {
             setDirty(false);

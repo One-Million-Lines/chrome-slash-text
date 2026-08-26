@@ -7,6 +7,7 @@
  */
 import type { Folder, Snippet, Tag } from '../domain/models';
 import { newId, nowIso } from '../domain/ids';
+import { t } from '../utils/i18n';
 
 export const CSV_COLUMNS = [
   'name',
@@ -177,7 +178,10 @@ export function csvRowsToSnippets(
       continue;
     }
     const shortcut = mapping.shortcut != null ? (row[mapping.shortcut] ?? '').trim() : '';
-    const name = (mapping.name != null ? (row[mapping.name] ?? '').trim() : '') || shortcut || 'Imported snippet';
+    const name =
+      (mapping.name != null ? (row[mapping.name] ?? '').trim() : '') ||
+      shortcut ||
+      t('csvImportedSnippetName');
     const folderId = mapping.folder != null ? ensureFolder(row[mapping.folder] ?? '') : undefined;
     const tagIds =
       mapping.tags != null

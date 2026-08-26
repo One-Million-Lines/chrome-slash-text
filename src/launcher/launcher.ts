@@ -7,6 +7,7 @@
  * the page editor so typing continues to update the query.
  */
 import type { SnippetSnapshotEntry } from '../domain/models';
+import { t } from '../utils/i18n';
 import { launcherStyles } from './styles';
 
 export interface LauncherHandlers {
@@ -51,7 +52,7 @@ export class Launcher {
     const panel = document.createElement('div');
     panel.className = 'st-panel';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'Snippet launcher');
+    panel.setAttribute('aria-label', t('launcherAriaLabel'));
 
     const header = document.createElement('div');
     header.className = 'st-header';
@@ -67,8 +68,11 @@ export class Launcher {
 
     const footer = document.createElement('div');
     footer.className = 'st-footer';
-    footer.innerHTML =
-      '<span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> insert</span><span><kbd>esc</kbd> close</span>';
+    footer.append(
+      this.shortcutHint('↑↓', t('launcherNavigate')),
+      this.shortcutHint('↵', t('launcherInsert')),
+      this.shortcutHint('esc', t('launcherClose')),
+    );
 
     panel.append(header, list, footer);
     root.appendChild(panel);
@@ -112,7 +116,7 @@ export class Launcher {
     if (this.entries.length === 0) {
       const empty = document.createElement('li');
       empty.className = 'st-empty';
-      empty.textContent = 'No snippets found';
+      empty.textContent = t('launcherNoSnippetsFound');
       this.list.appendChild(empty);
       this.panel?.removeAttribute('aria-activedescendant');
       return;
@@ -137,10 +141,10 @@ export class Launcher {
 
       const badges = document.createElement('div');
       badges.className = 'st-badges';
-      if (entry.favorite) badges.appendChild(this.badge('★', 'Favorite'));
-      if (entry.format === 'rich') badges.appendChild(this.badge('rich', 'Rich text'));
-      if (entry.hasFields) badges.appendChild(this.badge('fields', 'Has fill-in fields'));
-      if (entry.domainScoped) badges.appendChild(this.badge('site', 'Site-specific'));
+      if (entry.favorite) badges.appendChild(this.badge('★', t('launcherBadgeFavorite')));
+      if (entry.format === 'rich') badges.appendChild(this.badge(t('commonRich'), t('launcherBadgeRichText')));
+      if (entry.hasFields) badges.appendChild(this.badge(t('tokenGroupFillIn'), t('launcherBadgeHasFields')));
+      if (entry.domainScoped) badges.appendChild(this.badge(t('librarySiteSpecific'), t('launcherBadgeSiteSpecific')));
 
       li.append(main, badges);
 
@@ -175,6 +179,17 @@ export class Launcher {
     el.textContent = text;
     el.title = label;
     el.setAttribute('aria-label', label);
+    return el;
+  }
+
+  private shortcutHint(keys: string, label: string): HTMLSpanElement {
+    const el = document.createElement('span');
+    for (const key of keys === '↑↓' ? ['↑', '↓'] : [keys]) {
+      const kbd = document.createElement('kbd');
+      kbd.textContent = key;
+      el.appendChild(kbd);
+    }
+    el.append(` ${label}`);
     return el;
   }
 

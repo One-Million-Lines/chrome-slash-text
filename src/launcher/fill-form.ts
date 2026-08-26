@@ -4,6 +4,7 @@
  * loop. Resolves to the entered values, or null when cancelled.
  */
 import type { FillField } from '../domain/models';
+import { t } from '../utils/i18n';
 
 const modalStyles = `
 :host { all: initial; }
@@ -59,17 +60,17 @@ export function openFillForm(
     overlay.className = 'st-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', `Fill in ${snippetName}`);
+    overlay.setAttribute('aria-label', t('fillFormAriaLabel', snippetName));
 
     const modal = document.createElement('div');
     modal.className = 'st-modal';
 
     const title = document.createElement('h2');
     title.className = 'st-title';
-    title.textContent = snippetName || 'Complete snippet';
+    title.textContent = snippetName || t('fillFormDefaultTitle');
     const sub = document.createElement('p');
     sub.className = 'st-sub';
-    sub.textContent = 'Fill in the fields below, then insert.';
+    sub.textContent = t('fillFormSubtitle');
     modal.append(title, sub);
 
     const controls = new Map<string, HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>();
@@ -128,15 +129,15 @@ export function openFillForm(
     actions.className = 'st-actions';
     const hint = document.createElement('span');
     hint.className = 'st-hint';
-    hint.innerHTML = 'Enter to insert · Esc to cancel';
+    hint.textContent = t('fillFormShortcutHint');
     const cancel = document.createElement('button');
     cancel.type = 'button';
     cancel.className = 'st-btn secondary';
-    cancel.textContent = 'Cancel';
+    cancel.textContent = t('commonCancel');
     const submit = document.createElement('button');
     submit.type = 'submit';
     submit.className = 'st-btn primary';
-    submit.textContent = 'Insert';
+    submit.textContent = t('commonInsert');
     actions.append(hint, cancel, submit);
     form.appendChild(actions);
     modal.appendChild(form);
@@ -161,7 +162,7 @@ export function openFillForm(
         const value = control.value ?? '';
         const err = errorEls.get(field.key)!;
         if (field.required && value.trim() === '') {
-          err.textContent = 'This field is required.';
+          err.textContent = t('fillFormRequiredError');
           valid = false;
         } else {
           err.textContent = '';

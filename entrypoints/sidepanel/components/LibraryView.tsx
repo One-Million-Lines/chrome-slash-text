@@ -6,6 +6,7 @@ import {
   type SortKey,
   type StatusFilter,
 } from '@/src/ui/search';
+import { t } from '@/src/utils/i18n';
 import { IconSearch, IconPlus, IconStarFilled, IconSettings, IconDatabase, IconGlobe } from './Icons';
 import { Badge } from './ui';
 
@@ -44,14 +45,14 @@ export function LibraryView(props: Props) {
             <span className="text-sm">SlashText</span>
           </div>
           <div className="ml-auto flex items-center gap-1">
-            <button aria-label="Site controls" title="Site controls" onClick={props.onOpenSite} className="relative rounded-lg p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+            <button aria-label={t('librarySiteControls')} title={t('librarySiteControls')} onClick={props.onOpenSite} className="relative rounded-lg p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
               <IconGlobe />
               {props.pausedActive ? <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-amber-500" /> : null}
             </button>
-            <button aria-label="Backup & data" title="Backup & data" onClick={props.onOpenData} className="rounded-lg p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+            <button aria-label={t('libraryBackupData')} title={t('libraryBackupData')} onClick={props.onOpenData} className="rounded-lg p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
               <IconDatabase />
             </button>
-            <button aria-label="Settings" title="Settings" onClick={props.onOpenSettings} className="rounded-lg p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+            <button aria-label={t('librarySettings')} title={t('librarySettings')} onClick={props.onOpenSettings} className="rounded-lg p-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-800">
               <IconSettings />
             </button>
           </div>
@@ -62,17 +63,17 @@ export function LibraryView(props: Props) {
             <IconSearch className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-neutral-400" width={14} height={14} />
             <input
               className="w-full rounded-lg border border-neutral-300 bg-white py-1.5 pl-8 pr-2 text-sm focus:border-indigo-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-900"
-              placeholder="Search snippets…"
+              placeholder={t('librarySearchPlaceholder')}
               value={filters.query}
               onChange={(e) => set({ query: e.target.value })}
-              aria-label="Search snippets"
+              aria-label={t('librarySearchAria')}
             />
           </div>
           <button
             onClick={props.onCreate}
             className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-sm font-semibold text-white hover:bg-indigo-500"
           >
-            <IconPlus width={16} height={16} /> New
+            <IconPlus width={16} height={16} /> {t('libraryNew')}
           </button>
         </div>
 
@@ -85,46 +86,46 @@ export function LibraryView(props: Props) {
                 filters.status === s ? 'bg-neutral-800 text-white dark:bg-neutral-200 dark:text-neutral-900' : 'text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800'
               }`}
             >
-              {s}
+              {s === 'all' ? t('libraryStatusAll') : s === 'favorites' ? t('libraryStatusFavorites') : t('libraryStatusDisabled')}
             </button>
           ))}
           <button onClick={() => setShowFilters((v) => !v)} className="ml-auto text-neutral-500 hover:underline">
-            {showFilters ? 'Hide filters' : 'More filters'}
+            {showFilters ? t('libraryHideFilters') : t('libraryMoreFilters')}
           </button>
         </div>
 
         {showFilters ? (
           <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
             <select className="rounded border border-neutral-300 bg-white px-2 py-1 dark:border-neutral-700 dark:bg-neutral-900" value={filters.folderId ?? ''} onChange={(e) => set({ folderId: e.target.value || null })}>
-              <option value="">All folders</option>
+              <option value="">{t('libraryAllFolders')}</option>
               {folders.map((f) => (
                 <option key={f.id} value={f.id}>{f.name}</option>
               ))}
             </select>
             <select className="rounded border border-neutral-300 bg-white px-2 py-1 dark:border-neutral-700 dark:bg-neutral-900" value={filters.tagId ?? ''} onChange={(e) => set({ tagId: e.target.value || null })}>
-              <option value="">All tags</option>
+              <option value="">{t('libraryAllTags')}</option>
               {tags.map((t) => (
                 <option key={t.id} value={t.id}>{t.name}</option>
               ))}
             </select>
             <select className="rounded border border-neutral-300 bg-white px-2 py-1 dark:border-neutral-700 dark:bg-neutral-900" value={filters.scope} onChange={(e) => set({ scope: e.target.value as SnippetFilters['scope'] })}>
-              <option value="all">Any scope</option>
-              <option value="global">Global only</option>
-              <option value="site">Site-specific</option>
+              <option value="all">{t('libraryAnyScope')}</option>
+              <option value="global">{t('libraryGlobalOnly')}</option>
+              <option value="site">{t('librarySiteSpecific')}</option>
             </select>
             <select className="rounded border border-neutral-300 bg-white px-2 py-1 dark:border-neutral-700 dark:bg-neutral-900" value={filters.format} onChange={(e) => set({ format: e.target.value as SnippetFilters['format'] })}>
-              <option value="all">Any format</option>
-              <option value="plain">Plain</option>
-              <option value="rich">Rich</option>
+              <option value="all">{t('libraryAnyFormat')}</option>
+              <option value="plain">{t('libraryPlain')}</option>
+              <option value="rich">{t('libraryRich')}</option>
             </select>
             <select className="rounded border border-neutral-300 bg-white px-2 py-1 dark:border-neutral-700 dark:bg-neutral-900" value={filters.sort} onChange={(e) => set({ sort: e.target.value as SortKey })}>
-              <option value="name">Sort: Name</option>
-              <option value="updated">Sort: Recently updated</option>
-              <option value="shortcut">Sort: Shortcut</option>
+              <option value="name">{t('librarySortName')}</option>
+              <option value="updated">{t('librarySortUpdated')}</option>
+              <option value="shortcut">{t('librarySortShortcut')}</option>
             </select>
             <label className="flex items-center gap-2 px-1">
               <input type="checkbox" checked={filters.hasFields} onChange={(e) => set({ hasFields: e.target.checked })} />
-              Has fill-in fields
+              {t('libraryHasFields')}
             </label>
           </div>
         ) : null}
@@ -144,12 +145,12 @@ export function LibraryView(props: Props) {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       {s.favorite ? <IconStarFilled className="text-amber-500" width={12} height={12} /> : null}
-                      <span className={`truncate text-sm font-semibold ${s.enabled ? '' : 'text-neutral-400 line-through'}`}>{s.name || 'Untitled'}</span>
-                      {s.format === 'rich' ? <Badge className="bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">rich</Badge> : null}
+                      <span className={`truncate text-sm font-semibold ${s.enabled ? '' : 'text-neutral-400 line-through'}`}>{s.name || t('commonUntitled')}</span>
+                      {s.format === 'rich' ? <Badge className="bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300">{t('commonRich')}</Badge> : null}
                     </div>
                     <div className="mt-0.5 truncate text-xs text-neutral-500">{s.plainText.replace(/\s+/g, ' ').trim() || '—'}</div>
                     <div className="mt-1 flex items-center gap-1.5 text-[10px] text-neutral-400">
-                      {s.scope.kind === 'domains' ? <span>{s.scope.domains[0]}{s.scope.domains.length > 1 ? ` +${s.scope.domains.length - 1}` : ''}</span> : <span>All sites</span>}
+                      {s.scope.kind === 'domains' ? <span>{s.scope.domains[0]}{s.scope.domains.length > 1 ? ` +${s.scope.domains.length - 1}` : ''}</span> : <span>{t('commonAllSites')}</span>}
                       {folderName(s.folderId) ? <span>· {folderName(s.folderId)}</span> : null}
                     </div>
                   </div>
@@ -172,10 +173,10 @@ function EmptyState({ hasSnippets, onCreate }: { hasSnippets: boolean; onCreate:
   return (
     <div className="flex flex-col items-center justify-center gap-3 p-10 text-center">
       <p className="text-sm text-neutral-500">
-        {hasSnippets ? 'No snippets match your filters.' : 'No snippets yet.'}
+        {hasSnippets ? t('libraryNoFilterMatches') : t('libraryNoSnippetsYet')}
       </p>
       <button onClick={onCreate} className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-500">
-        <IconPlus width={16} height={16} /> Create your first snippet
+        <IconPlus width={16} height={16} /> {t('libraryCreateFirst')}
       </button>
     </div>
   );

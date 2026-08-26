@@ -1,22 +1,23 @@
 import { useState } from 'react';
 import type { Settings } from '@/src/domain/models';
 import { APP_VERSION } from '@/src/version';
+import { t } from '@/src/utils/i18n';
 import { Field, inputClass, Toggle } from './ui';
 import { IconChevronLeft } from './Icons';
 
 const FEEDBACK_API_URL = 'https://api.onemillionlines.com/api/extension-feedback';
 type FeedbackType = 'bug' | 'suggestion' | 'praise' | 'other';
 
-const NAMED_DELIMITERS: Array<{ label: string; char: string }> = [
-  { label: 'Space', char: ' ' },
-  { label: 'Enter', char: '\n' },
-  { label: 'Tab', char: '\t' },
-  { label: 'Period .', char: '.' },
-  { label: 'Comma ,', char: ',' },
-  { label: 'Semicolon ;', char: ';' },
-  { label: 'Colon :', char: ':' },
-  { label: 'Exclamation !', char: '!' },
-  { label: 'Question ?', char: '?' },
+const NAMED_DELIMITERS: Array<{ labelKey: string; char: string }> = [
+  { labelKey: 'settingsDelimiterSpace', char: ' ' },
+  { labelKey: 'settingsDelimiterEnter', char: '\n' },
+  { labelKey: 'settingsDelimiterTab', char: '\t' },
+  { labelKey: 'settingsDelimiterPeriod', char: '.' },
+  { labelKey: 'settingsDelimiterComma', char: ',' },
+  { labelKey: 'settingsDelimiterSemicolon', char: ';' },
+  { labelKey: 'settingsDelimiterColon', char: ':' },
+  { labelKey: 'settingsDelimiterExclamation', char: '!' },
+  { labelKey: 'settingsDelimiterQuestion', char: '?' },
 ];
 
 export function SettingsView({
@@ -45,100 +46,100 @@ export function SettingsView({
   return (
     <div className="flex h-full flex-col">
       <header className="flex items-center gap-2 border-b border-neutral-200 px-3 py-2 dark:border-neutral-800">
-        <button onClick={onBack} aria-label="Back" className="rounded-lg p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+        <button onClick={onBack} aria-label={t('commonBack')} className="rounded-lg p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
           <IconChevronLeft />
         </button>
-        <h1 className="text-sm font-bold">Settings</h1>
+        <h1 className="text-sm font-bold">{t('settingsTitle')}</h1>
       </header>
 
       <div className="flex-1 space-y-6 overflow-y-auto p-4 text-sm">
-        <Section title="General">
-          <Row label="Enable SlashText everywhere">
-            <Toggle checked={settings.enabledGlobally} onChange={(v) => set({ enabledGlobally: v })} label="Enable globally" />
+        <Section title={t('settingsGeneral')}>
+          <Row label={t('settingsEnableEverywhere')}>
+            <Toggle checked={settings.enabledGlobally} onChange={(v) => set({ enabledGlobally: v })} label={t('settingsEnableGlobally')} />
           </Row>
-          <Field label="Launcher character" hint="The key that opens the launcher. Default is /.">
+          <Field label={t('settingsLauncherCharacter')} hint={t('settingsLauncherCharacterHint')}>
             <input className={inputClass} maxLength={2} value={settings.launcherCharacter} onChange={(e) => set({ launcherCharacter: e.target.value || '/' })} />
           </Field>
-          <Row label="Open launcher on empty query">
-            <Toggle checked={settings.openLauncherOnEmptyQuery} onChange={(v) => set({ openLauncherOnEmptyQuery: v })} label="Open on empty query" />
+          <Row label={t('settingsOpenEmpty')}>
+            <Toggle checked={settings.openLauncherOnEmptyQuery} onChange={(v) => set({ openLauncherOnEmptyQuery: v })} label={t('settingsOpenEmptyToggle')} />
           </Row>
-          <Row label="Choose result with Tab">
-            <Toggle checked={settings.selectWithTab} onChange={(v) => set({ selectWithTab: v })} label="Select with Tab" />
+          <Row label={t('settingsChooseTab')}>
+            <Toggle checked={settings.selectWithTab} onChange={(v) => set({ selectWithTab: v })} label={t('settingsSelectTab')} />
           </Row>
-          <Field label="Theme">
+          <Field label={t('settingsTheme')}>
             <select className={inputClass} value={settings.theme} onChange={(e) => set({ theme: e.target.value as Settings['theme'] })}>
-              <option value="system">System</option>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
+              <option value="system">{t('settingsThemeSystem')}</option>
+              <option value="light">{t('settingsThemeLight')}</option>
+              <option value="dark">{t('settingsThemeDark')}</option>
             </select>
           </Field>
-          <Field label="Density">
+          <Field label={t('settingsDensity')}>
             <select className={inputClass} value={settings.density} onChange={(e) => set({ density: e.target.value as Settings['density'] })}>
-              <option value="comfortable">Comfortable</option>
-              <option value="compact">Compact</option>
+              <option value="comfortable">{t('settingsDensityComfortable')}</option>
+              <option value="compact">{t('settingsDensityCompact')}</option>
             </select>
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Locale" hint="Blank = browser default">
+            <Field label={t('settingsLocale')} hint={t('settingsLocaleHint')}>
               <input className={inputClass} placeholder="en-US" value={settings.locale} onChange={(e) => set({ locale: e.target.value })} />
             </Field>
-            <Field label="Timezone" hint="Blank = system">
+            <Field label={t('settingsTimezone')} hint={t('settingsTimezoneHint')}>
               <input className={inputClass} placeholder="Europe/Zurich" value={settings.timezone} onChange={(e) => set({ timezone: e.target.value })} />
             </Field>
           </div>
         </Section>
 
-        <Section title="Direct expansion">
-          <Field label="Default expansion mode for new snippets">
+        <Section title={t('settingsDirectExpansion')}>
+          <Field label={t('settingsDefaultExpansion')}>
             <select className={inputClass} value={settings.defaultExpansionMode} onChange={(e) => set({ defaultExpansionMode: e.target.value as Settings['defaultExpansionMode'] })}>
-              <option value="launcher_only">Launcher only</option>
-              <option value="delimiter">Delimiter</option>
-              <option value="immediate">Immediate</option>
+              <option value="launcher_only">{t('settingsExpansionLauncher')}</option>
+              <option value="delimiter">{t('settingsExpansionDelimiter')}</option>
+              <option value="immediate">{t('settingsExpansionImmediate')}</option>
             </select>
           </Field>
           <div>
-            <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Delimiters</span>
+            <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{t('settingsDelimiters')}</span>
             <div className="grid grid-cols-3 gap-1.5">
               {NAMED_DELIMITERS.map((d) => (
                 <label key={d.char} className="flex items-center gap-1.5 text-xs">
                   <input type="checkbox" checked={settings.delimiters.includes(d.char)} onChange={() => toggleDelimiter(d.char)} />
-                  {d.label}
+                  {t(d.labelKey)}
                 </label>
               ))}
             </div>
           </div>
-          <Row label="Preserve the delimiter after expansion">
-            <Toggle checked={settings.preserveDelimiter} onChange={(v) => set({ preserveDelimiter: v })} label="Preserve delimiter" />
+          <Row label={t('settingsPreserveDelimiter')}>
+            <Toggle checked={settings.preserveDelimiter} onChange={(v) => set({ preserveDelimiter: v })} label={t('settingsPreserveDelimiterToggle')} />
           </Row>
-          <Row label="Preserve Tab after expansion">
-            <Toggle checked={settings.preserveTabAfterExpansion} onChange={(v) => set({ preserveTabAfterExpansion: v })} label="Preserve Tab" />
+          <Row label={t('settingsPreserveTab')}>
+            <Toggle checked={settings.preserveTabAfterExpansion} onChange={(v) => set({ preserveTabAfterExpansion: v })} label={t('settingsPreserveTabToggle')} />
           </Row>
-          <Row label="New snippets are case sensitive">
-            <Toggle checked={settings.defaultCaseSensitive} onChange={(v) => set({ defaultCaseSensitive: v })} label="Case sensitive default" />
+          <Row label={t('settingsCaseSensitiveNew')}>
+            <Toggle checked={settings.defaultCaseSensitive} onChange={(v) => set({ defaultCaseSensitive: v })} label={t('settingsCaseSensitiveDefault')} />
           </Row>
         </Section>
 
-        <Section title="Privacy & sites">
-          <Row label="Disable in telephone fields">
-            <Toggle checked={settings.disableInTelephoneFields} onChange={(v) => set({ disableInTelephoneFields: v })} label="Disable in telephone fields" />
+        <Section title={t('settingsPrivacySites')}>
+          <Row label={t('settingsDisableTelephone')}>
+            <Toggle checked={settings.disableInTelephoneFields} onChange={(v) => set({ disableInTelephoneFields: v })} label={t('settingsDisableTelephone')} />
           </Row>
-          <Row label="Disable in email-address fields">
-            <Toggle checked={settings.disableInEmailFields} onChange={(v) => set({ disableInEmailFields: v })} label="Disable in email fields" />
+          <Row label={t('settingsDisableEmailAddress')}>
+            <Toggle checked={settings.disableInEmailFields} onChange={(v) => set({ disableInEmailFields: v })} label={t('settingsDisableEmailFields')} />
           </Row>
-          <Row label="Disable in numeric fields">
-            <Toggle checked={settings.disableInNumericFields} onChange={(v) => set({ disableInNumericFields: v })} label="Disable in numeric fields" />
+          <Row label={t('settingsDisableNumeric')}>
+            <Toggle checked={settings.disableInNumericFields} onChange={(v) => set({ disableInNumericFields: v })} label={t('settingsDisableNumeric')} />
           </Row>
           <div>
-            <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Permanently disabled sites</span>
+            <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{t('settingsDisabledSites')}</span>
             {settings.disabledHosts.length === 0 ? (
-              <p className="text-xs text-neutral-400">None. Use “Site controls” to disable the current site.</p>
+              <p className="text-xs text-neutral-400">{t('settingsDisabledSitesEmpty')}</p>
             ) : (
               <ul className="space-y-1">
                 {settings.disabledHosts.map((host) => (
                   <li key={host} className="flex items-center justify-between rounded bg-neutral-100 px-2 py-1 text-xs dark:bg-neutral-800">
                     <span>{host}</span>
-                    <button onClick={() => removeHost(host)} className="text-neutral-500 hover:text-red-500" aria-label={`Re-enable ${host}`}>
-                      Remove
+                    <button onClick={() => removeHost(host)} className="text-neutral-500 hover:text-red-500" aria-label={t('settingsReenableHost', host)}>
+                      {t('commonRemove')}
                     </button>
                   </li>
                 ))}
@@ -146,11 +147,11 @@ export function SettingsView({
             )}
           </div>
           <button onClick={onClearPauses} className="rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
-            Clear all temporary pauses
+            {t('settingsClearPauses')}
           </button>
         </Section>
 
-        <Section title="About">
+        <Section title={t('settingsAbout')}>
           <div className="space-y-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-800">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold">SlashText</span>
@@ -159,7 +160,7 @@ export function SettingsView({
               </span>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-400">
-              SlashText is free and open source. Browse the code, report issues, or contribute on GitHub.
+              {t('settingsAboutDescription')}
             </p>
             <div className="flex flex-wrap gap-2">
               <a
@@ -183,11 +184,11 @@ export function SettingsView({
                 onClick={() => setFeedbackOpen(true)}
                 className="rounded-lg bg-neutral-100 px-3 py-1.5 text-xs font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700"
               >
-                Feedback
+                {t('settingsFeedback')}
               </button>
             </div>
             <p className="text-xs text-neutral-600 dark:text-neutral-400">
-              Part of the{' '}
+              {t('settingsProjectPrefix')}{' '}
               <a
                 href="https://onemillionlines.com"
                 target="_blank"
@@ -196,13 +197,13 @@ export function SettingsView({
               >
                 OneMillionLines
               </a>{' '}
-              project. Try all our tools — they're free and open source.
+              {t('settingsProjectSuffix')}
             </p>
           </div>
         </Section>
 
         <p className="pb-4 text-center text-[11px] text-neutral-400">
-          SlashText stores everything locally. No account, no servers, no tracking.
+          {t('settingsLocalFooter')}
         </p>
       </div>
       {feedbackOpen ? <FeedbackModal onClose={() => setFeedbackOpen(false)} /> : null}
@@ -239,7 +240,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
   const submit = async () => {
     const text = description.trim();
     if (!text) {
-      setError('Please describe your feedback.');
+      setError(t('feedbackRequired'));
       return;
     }
 
@@ -258,12 +259,12 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
           timestamp: new Date().toISOString(),
         }),
       });
-      if (!response.ok) throw new Error('Request failed');
+      if (!response.ok) throw new Error(t('feedbackRequestFailed'));
       setSuccess(true);
       setDescription('');
       setHoneypot('');
     } catch {
-      setError('Could not send feedback. Please try again.');
+      setError(t('feedbackSendFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -279,43 +280,43 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
       <div className="w-full max-w-sm rounded-2xl border border-neutral-200 bg-white p-4 shadow-2xl dark:border-neutral-800 dark:bg-neutral-900">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <div className="text-base font-bold">Send feedback</div>
-            <div className="text-xs text-neutral-500 dark:text-neutral-400">Help improve SlashText</div>
+            <div className="text-base font-bold">{t('feedbackTitle')}</div>
+            <div className="text-xs text-neutral-500 dark:text-neutral-400">{t('feedbackSubtitle')}</div>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="rounded-lg px-2 py-1 text-sm text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
           >
-            Close
+            {t('commonClose')}
           </button>
         </div>
 
         {success ? (
           <p className="mt-4 text-sm text-emerald-600 dark:text-emerald-400">
-            Thanks — your feedback was sent.
+            {t('feedbackSuccess')}
           </p>
         ) : (
           <div className="mt-4 space-y-3">
-            <Field label="Feedback type">
+            <Field label={t('feedbackType')}>
               <select className={inputClass} value={type} onChange={(e) => setType(e.target.value as FeedbackType)}>
-                <option value="bug">Bug report</option>
-                <option value="suggestion">Suggestion</option>
-                <option value="praise">Praise</option>
-                <option value="other">Other</option>
+                <option value="bug">{t('feedbackBug')}</option>
+                <option value="suggestion">{t('feedbackSuggestion')}</option>
+                <option value="praise">{t('feedbackPraise')}</option>
+                <option value="other">{t('feedbackOther')}</option>
               </select>
             </Field>
-            <Field label="Description">
+            <Field label={t('feedbackDescription')}>
               <textarea
                 className={`${inputClass} min-h-28 resize-y`}
-                placeholder="Describe your feedback…"
+                placeholder={t('feedbackPlaceholder')}
                 maxLength={2000}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
               />
             </Field>
             <label className="absolute left-[-9999px] h-0 overflow-hidden opacity-0" aria-hidden="true">
-              Leave this empty
+              {t('feedbackHoneypot')}
               <input
                 type="text"
                 tabIndex={-1}
@@ -335,7 +336,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
               onClick={onClose}
               className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-500"
             >
-              Done
+              {t('commonDone')}
             </button>
           ) : (
             <>
@@ -345,7 +346,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
                 disabled={submitting}
                 className="rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-semibold hover:bg-neutral-200 disabled:opacity-50 dark:bg-neutral-800 dark:hover:bg-neutral-700"
               >
-                Cancel
+                {t('commonCancel')}
               </button>
               <button
                 type="button"
@@ -353,7 +354,7 @@ function FeedbackModal({ onClose }: { onClose: () => void }) {
                 disabled={submitting}
                 className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
               >
-                {submitting ? 'Sending…' : 'Send feedback'}
+                {submitting ? t('feedbackSending') : t('feedbackSend')}
               </button>
             </>
           )}

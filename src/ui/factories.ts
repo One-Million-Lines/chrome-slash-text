@@ -1,5 +1,6 @@
 import type { ExpansionMode, Folder, Settings, Snippet, Tag } from '../domain/models';
 import { newId, nowIso } from '../domain/ids';
+import { t } from '../utils/i18n';
 
 export function createSnippet(settings: Settings, overrides: Partial<Snippet> = {}): Snippet {
   const now = nowIso();
@@ -41,7 +42,7 @@ export function duplicateSnippet(snippet: Snippet): Snippet {
   return {
     ...snippet,
     id: newId(),
-    name: `${snippet.name} (copy)`,
+    name: `${snippet.name} (${t('snippetCopySuffix')})`,
     shortcut: undefined,
     createdAt: now,
     updatedAt: now,

@@ -6,6 +6,7 @@ import { normalizeHost } from '@/src/domain/scopes';
 import { extractTokens, type ResolvableSnippet } from '@/src/domain/tokens';
 import { foldCase } from '@/src/domain/matching';
 import { KEY_SESSION_PREFILL } from '@/src/storage/keys';
+import { t } from '@/src/utils/i18n';
 import type { HostSnapshot } from '@/src/domain/models';
 
 const MENU_SAVE_SELECTION = 'slashtext-save-selection';
@@ -46,12 +47,12 @@ export default defineBackground(() => {
     chrome.contextMenus.removeAll(() => {
       chrome.contextMenus.create({
         id: MENU_SAVE_SELECTION,
-        title: 'Save selected text as snippet',
+        title: t('contextMenuSaveSelection'),
         contexts: ['selection'],
       });
       chrome.contextMenus.create({
         id: MENU_OPEN_SEARCH,
-        title: 'Open snippet search',
+        title: t('contextMenuOpenSearch'),
         contexts: ['editable', 'page'],
       });
     });

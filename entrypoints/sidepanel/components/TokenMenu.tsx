@@ -1,39 +1,40 @@
 import { useState, useRef, useEffect } from 'react';
+import { t } from '@/src/utils/i18n';
 import { IconChevronDown } from './Icons';
 
-const TOKENS: Array<{ group: string; items: Array<{ label: string; token: string }> }> = [
+const TOKENS: Array<{ groupKey: string; items: Array<{ labelKey: string; token: string }> }> = [
   {
-    group: 'Dynamic',
+    groupKey: 'tokenGroupDynamic',
     items: [
-      { label: 'Cursor position', token: '{{cursor}}' },
-      { label: 'Selected text', token: '{{selection}}' },
+      { labelKey: 'tokenCursorPosition', token: '{{cursor}}' },
+      { labelKey: 'tokenSelectedText', token: '{{selection}}' },
     ],
   },
   {
-    group: 'Date & time',
+    groupKey: 'tokenGroupDateTime',
     items: [
-      { label: 'Date (YYYY-MM-DD)', token: '{{date:YYYY-MM-DD}}' },
-      { label: 'Time (HH:mm)', token: '{{time:HH:mm}}' },
-      { label: 'Date & time', token: '{{datetime:YYYY-MM-DD HH:mm}}' },
+      { labelKey: 'tokenDateYmd', token: '{{date:YYYY-MM-DD}}' },
+      { labelKey: 'tokenTimeHm', token: '{{time:HH:mm}}' },
+      { labelKey: 'tokenDateTime', token: '{{datetime:YYYY-MM-DD HH:mm}}' },
     ],
   },
   {
-    group: 'Page',
+    groupKey: 'tokenGroupPage',
     items: [
-      { label: 'Page title', token: '{{page:title}}' },
-      { label: 'Page URL', token: '{{page:url}}' },
+      { labelKey: 'tokenPageTitle', token: '{{page:title}}' },
+      { labelKey: 'tokenPageUrl', token: '{{page:url}}' },
     ],
   },
   {
-    group: 'Fill-in',
+    groupKey: 'tokenGroupFillIn',
     items: [
-      { label: 'Text field', token: '{{input:field_name}}' },
-      { label: 'Dropdown field', token: '{{select:field_name}}' },
+      { labelKey: 'tokenTextField', token: '{{input:field_name}}' },
+      { labelKey: 'tokenDropdownField', token: '{{select:field_name}}' },
     ],
   },
   {
-    group: 'Nested',
-    items: [{ label: 'Insert snippet by shortcut', token: '{{snippet:shortcut}}' }],
+    groupKey: 'tokenGroupNested',
+    items: [{ labelKey: 'tokenInsertSnippetShortcut', token: '{{snippet:shortcut}}' }],
   },
 ];
 
@@ -66,7 +67,7 @@ export function TokenMenu({ onInsert }: { onInsert: (token: string) => void }) {
         aria-expanded={open}
         className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 px-2 py-1 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800"
       >
-        Insert token
+        {t('tokenMenuInsert')}
         <IconChevronDown width={12} height={12} />
       </button>
       {open ? (
@@ -75,9 +76,9 @@ export function TokenMenu({ onInsert }: { onInsert: (token: string) => void }) {
           className="absolute right-0 z-20 mt-1 max-h-72 w-56 overflow-y-auto rounded-lg border border-neutral-200 bg-white p-1 shadow-xl dark:border-neutral-700 dark:bg-neutral-900"
         >
           {TOKENS.map((group) => (
-            <div key={group.group}>
+            <div key={group.groupKey}>
               <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-neutral-400">
-                {group.group}
+                {t(group.groupKey)}
               </div>
               {group.items.map((item) => (
                 <button
@@ -89,7 +90,7 @@ export function TokenMenu({ onInsert }: { onInsert: (token: string) => void }) {
                   }}
                   className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-xs text-neutral-700 hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800"
                 >
-                  <span>{item.label}</span>
+                  <span>{t(item.labelKey)}</span>
                   <code className="text-[10px] text-neutral-400">{item.token.replace(/\{\{|\}\}/g, '')}</code>
                 </button>
               ))}

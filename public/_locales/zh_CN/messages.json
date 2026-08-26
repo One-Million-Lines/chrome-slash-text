@@ -1,0 +1,1007 @@
+{
+  "extName": {
+    "message": "SlashText – 文本扩展与片段"
+  },
+  "extShortName": {
+    "message": "SlashText"
+  },
+  "extDesc": {
+    "message": "保存可重复使用的文本片段，并用键盘优先的斜杠启动器随处插入。本地、私密、离线。"
+  },
+  "actionTitle": {
+    "message": "打开 SlashText"
+  },
+  "cmdOpenSnippetSearch": {
+    "message": "打开片段搜索"
+  },
+  "contextMenuSaveSelection": {
+    "message": "将所选文本保存为片段"
+  },
+  "contextMenuOpenSearch": {
+    "message": "打开片段搜索"
+  },
+  "commonBack": {
+    "message": "返回"
+  },
+  "commonBackToList": {
+    "message": "返回列表"
+  },
+  "commonCancel": {
+    "message": "取消"
+  },
+  "commonClose": {
+    "message": "关闭"
+  },
+  "commonConfirm": {
+    "message": "确认"
+  },
+  "commonDelete": {
+    "message": "删除"
+  },
+  "commonDiscard": {
+    "message": "放弃"
+  },
+  "commonDone": {
+    "message": "完成"
+  },
+  "commonDuplicate": {
+    "message": "复制"
+  },
+  "commonRemove": {
+    "message": "移除"
+  },
+  "commonSave": {
+    "message": "保存"
+  },
+  "commonInsert": {
+    "message": "插入"
+  },
+  "commonEnabled": {
+    "message": "已启用"
+  },
+  "commonFavorite": {
+    "message": "收藏"
+  },
+  "commonUnfavorite": {
+    "message": "取消收藏"
+  },
+  "commonRich": {
+    "message": "富文本"
+  },
+  "commonUntitled": {
+    "message": "未命名"
+  },
+  "commonAllSites": {
+    "message": "所有网站"
+  },
+  "commonNone": {
+    "message": "无。"
+  },
+  "commonLoading": {
+    "message": "正在加载…"
+  },
+  "commonColumn": {
+    "message": "第 $1 列"
+  },
+  "commonOption1": {
+    "message": "选项 1"
+  },
+  "commonField": {
+    "message": "字段 $1"
+  },
+  "toastSnippetSaved": {
+    "message": "片段已保存。"
+  },
+  "toastSnippetDeleted": {
+    "message": "片段已删除。"
+  },
+  "toastSnippetDuplicated": {
+    "message": "片段已复制。"
+  },
+  "toastClearedTemporaryPauses": {
+    "message": "已清除临时暂停。"
+  },
+  "confirmDeleteSnippetTitle": {
+    "message": "删除片段？"
+  },
+  "confirmDeleteSnippetMessage": {
+    "message": "此片段将被永久移除。此操作无法撤销。"
+  },
+  "confirmDiscardChangesTitle": {
+    "message": "放弃更改？"
+  },
+  "confirmDiscardChangesMessage": {
+    "message": "你有未保存的更改。要不保存就离开吗？"
+  },
+  "onboardingDemoEmailGreeting": {
+    "message": "邮件问候"
+  },
+  "onboardingDemoEmailPreview": {
+    "message": "你好，感谢你的联系。"
+  },
+  "onboardingDemoSignature": {
+    "message": "签名"
+  },
+  "onboardingDemoSignaturePreview": {
+    "message": "此致，Alex"
+  },
+  "onboardingDemoCurrentDate": {
+    "message": "当前日期"
+  },
+  "onboardingDemoInitialText": {
+    "message": "输入斜杠试试看：  "
+  },
+  "onboardingDemoAria": {
+    "message": "交互式演示输入框"
+  },
+  "onboardingTagline": {
+    "message": "少打字，也不用把文字交给其他服务。"
+  },
+  "onboardingPrivacyTitle": {
+    "message": "100% 本地且私密"
+  },
+  "onboardingPrivacySnippetStorage": {
+    "message": "每个片段和设置都只存储在你的浏览器中。"
+  },
+  "onboardingPrivacyNoAccount": {
+    "message": "无需账号、无服务器、无分析、无跟踪，永远如此。"
+  },
+  "onboardingPrivacyCursor": {
+    "message": "扩展只读取光标附近的一小段内容来匹配快捷词，绝不会记录你的输入。"
+  },
+  "onboardingPrivacyAccess": {
+    "message": "页面访问仅用于在你指定的位置插入片段。"
+  },
+  "onboardingTryTitle": {
+    "message": "试用斜杠启动器"
+  },
+  "onboardingTryInstruction": {
+    "message": "点击输入框，输入 /，然后使用方向键和 Enter。"
+  },
+  "onboardingStarterTitle": {
+    "message": "从几个片段开始"
+  },
+  "onboardingStarterDescription": {
+    "message": "这些片段随扩展提供，只会在你选择安装后保存。"
+  },
+  "onboardingInstalled": {
+    "message": "✓ 已安装"
+  },
+  "onboardingInstallOne": {
+    "message": "安装 1 个片段"
+  },
+  "onboardingInstallMany": {
+    "message": "安装 $1 个片段"
+  },
+  "onboardingOpenSlashText": {
+    "message": "打开 SlashText"
+  },
+  "onboardingGoodToKnowTitle": {
+    "message": "提示"
+  },
+  "onboardingGoodPages": {
+    "message": "SlashText 可在普通网页上使用。chrome://、Chrome 网上应用店和其他扩展页面等浏览器页面对所有扩展都不可用。"
+  },
+  "onboardingGoodSensitive": {
+    "message": "它绝不会在密码、付款或一次性验证码字段中激活。"
+  },
+  "onboardingGoodImport": {
+    "message": "已有其他地方的片段？打开 SlashText → 备份与数据来导入 JSON 或 CSV。"
+  },
+  "onboardingFooter": {
+    "message": "开源 · MIT 许可 · 完全离线运行"
+  },
+  "launcherAriaLabel": {
+    "message": "片段启动器"
+  },
+  "launcherNavigate": {
+    "message": "导航"
+  },
+  "launcherInsert": {
+    "message": "插入"
+  },
+  "launcherClose": {
+    "message": "关闭"
+  },
+  "launcherNoSnippetsFound": {
+    "message": "未找到片段"
+  },
+  "launcherBadgeFavorite": {
+    "message": "收藏"
+  },
+  "launcherBadgeRichText": {
+    "message": "富文本"
+  },
+  "launcherBadgeHasFields": {
+    "message": "含填充字段"
+  },
+  "launcherBadgeSiteSpecific": {
+    "message": "特定网站"
+  },
+  "fillFormAriaLabel": {
+    "message": "填写 $1"
+  },
+  "fillFormDefaultTitle": {
+    "message": "完成片段"
+  },
+  "fillFormSubtitle": {
+    "message": "填写下面的字段，然后插入。"
+  },
+  "fillFormShortcutHint": {
+    "message": "Enter 插入 · Esc 取消"
+  },
+  "fillFormRequiredError": {
+    "message": "此字段为必填项。"
+  },
+  "notifyFormattedBlocked": {
+    "message": "此编辑器阻止了格式化插入，已改为插入纯文本。"
+  },
+  "notifyInsertionFailed": {
+    "message": "无法插入片段。你的快捷文本保持不变。"
+  },
+  "librarySiteControls": {
+    "message": "网站控制"
+  },
+  "libraryBackupData": {
+    "message": "备份与数据"
+  },
+  "librarySettings": {
+    "message": "设置"
+  },
+  "librarySearchPlaceholder": {
+    "message": "搜索片段…"
+  },
+  "librarySearchAria": {
+    "message": "搜索片段"
+  },
+  "libraryNew": {
+    "message": "新建"
+  },
+  "libraryStatusAll": {
+    "message": "全部"
+  },
+  "libraryStatusFavorites": {
+    "message": "收藏"
+  },
+  "libraryStatusDisabled": {
+    "message": "已禁用"
+  },
+  "libraryHideFilters": {
+    "message": "隐藏筛选"
+  },
+  "libraryMoreFilters": {
+    "message": "更多筛选"
+  },
+  "libraryAllFolders": {
+    "message": "所有文件夹"
+  },
+  "libraryAllTags": {
+    "message": "所有标签"
+  },
+  "libraryAnyScope": {
+    "message": "任意范围"
+  },
+  "libraryGlobalOnly": {
+    "message": "仅全局"
+  },
+  "librarySiteSpecific": {
+    "message": "特定网站"
+  },
+  "libraryAnyFormat": {
+    "message": "任意格式"
+  },
+  "libraryPlain": {
+    "message": "纯文本"
+  },
+  "libraryRich": {
+    "message": "富文本"
+  },
+  "librarySortName": {
+    "message": "排序：名称"
+  },
+  "librarySortUpdated": {
+    "message": "排序：最近更新"
+  },
+  "librarySortShortcut": {
+    "message": "排序：快捷词"
+  },
+  "libraryHasFields": {
+    "message": "含填充字段"
+  },
+  "libraryNoFilterMatches": {
+    "message": "没有片段符合筛选条件。"
+  },
+  "libraryNoSnippetsYet": {
+    "message": "还没有片段。"
+  },
+  "libraryCreateFirst": {
+    "message": "创建你的第一个片段"
+  },
+  "fieldsNoFields": {
+    "message": "没有填充字段。添加一个，或在内容中引用字段："
+  },
+  "fieldsTextField": {
+    "message": "文本字段"
+  },
+  "fieldsDropdown": {
+    "message": "下拉菜单"
+  },
+  "fieldsRemoveField": {
+    "message": "移除字段"
+  },
+  "fieldsKey": {
+    "message": "键"
+  },
+  "fieldsLabel": {
+    "message": "标签"
+  },
+  "fieldsOptions": {
+    "message": "选项（每行一个）"
+  },
+  "fieldsPlaceholder": {
+    "message": "占位文本"
+  },
+  "fieldsRequired": {
+    "message": "必填"
+  },
+  "fieldsMultiline": {
+    "message": "多行"
+  },
+  "fieldsDefaultTextLabel": {
+    "message": "字段 $1"
+  },
+  "fieldsDefaultOptionLabel": {
+    "message": "选项 1"
+  },
+  "richEditorSnippetContent": {
+    "message": "片段内容"
+  },
+  "richEditorFormatting": {
+    "message": "格式"
+  },
+  "richEditorLinkPrompt": {
+    "message": "链接 URL（http、https 或 mailto）："
+  },
+  "richEditorInvalidLink": {
+    "message": "只允许 http、https 和 mailto 链接。"
+  },
+  "richEditorBold": {
+    "message": "粗体"
+  },
+  "richEditorItalic": {
+    "message": "斜体"
+  },
+  "richEditorUnderline": {
+    "message": "下划线"
+  },
+  "richEditorStrikethrough": {
+    "message": "删除线"
+  },
+  "richEditorInlineCode": {
+    "message": "行内代码"
+  },
+  "richEditorBulletList": {
+    "message": "项目符号列表"
+  },
+  "richEditorBulletListButton": {
+    "message": "• 列表"
+  },
+  "richEditorNumberedList": {
+    "message": "编号列表"
+  },
+  "richEditorNumberedListButton": {
+    "message": "1. 列表"
+  },
+  "richEditorCodeBlock": {
+    "message": "代码块"
+  },
+  "richEditorCodeBlockButton": {
+    "message": "代码"
+  },
+  "richEditorLink": {
+    "message": "链接"
+  },
+  "settingsTitle": {
+    "message": "设置"
+  },
+  "settingsGeneral": {
+    "message": "常规"
+  },
+  "settingsEnableEverywhere": {
+    "message": "在所有位置启用 SlashText"
+  },
+  "settingsEnableGlobally": {
+    "message": "全局启用"
+  },
+  "settingsLauncherCharacter": {
+    "message": "启动字符"
+  },
+  "settingsLauncherCharacterHint": {
+    "message": "打开启动器的按键。默认是 /。"
+  },
+  "settingsOpenEmpty": {
+    "message": "空查询时打开启动器"
+  },
+  "settingsOpenEmptyToggle": {
+    "message": "空查询时打开"
+  },
+  "settingsChooseTab": {
+    "message": "用 Tab 选择结果"
+  },
+  "settingsSelectTab": {
+    "message": "用 Tab 选择"
+  },
+  "settingsTheme": {
+    "message": "主题"
+  },
+  "settingsThemeSystem": {
+    "message": "跟随系统"
+  },
+  "settingsThemeLight": {
+    "message": "浅色"
+  },
+  "settingsThemeDark": {
+    "message": "深色"
+  },
+  "settingsDensity": {
+    "message": "密度"
+  },
+  "settingsDensityComfortable": {
+    "message": "舒适"
+  },
+  "settingsDensityCompact": {
+    "message": "紧凑"
+  },
+  "settingsLocale": {
+    "message": "区域设置"
+  },
+  "settingsLocaleHint": {
+    "message": "留空 = 浏览器默认"
+  },
+  "settingsTimezone": {
+    "message": "时区"
+  },
+  "settingsTimezoneHint": {
+    "message": "留空 = 系统"
+  },
+  "settingsDirectExpansion": {
+    "message": "直接扩展"
+  },
+  "settingsDefaultExpansion": {
+    "message": "新片段的默认扩展模式"
+  },
+  "settingsExpansionLauncher": {
+    "message": "仅启动器"
+  },
+  "settingsExpansionLauncherTyped": {
+    "message": "仅启动器（输入 /）"
+  },
+  "settingsExpansionDelimiter": {
+    "message": "分隔符"
+  },
+  "settingsExpansionDelimiterTyped": {
+    "message": "分隔符（快捷词 + 空格）"
+  },
+  "settingsExpansionImmediate": {
+    "message": "立即"
+  },
+  "settingsExpansionImmediateAdvanced": {
+    "message": "立即（高级）"
+  },
+  "settingsDelimiters": {
+    "message": "分隔符"
+  },
+  "settingsDelimiterSpace": {
+    "message": "空格"
+  },
+  "settingsDelimiterEnter": {
+    "message": "Enter"
+  },
+  "settingsDelimiterTab": {
+    "message": "Tab"
+  },
+  "settingsDelimiterPeriod": {
+    "message": "句点 ."
+  },
+  "settingsDelimiterComma": {
+    "message": "逗号 ,"
+  },
+  "settingsDelimiterSemicolon": {
+    "message": "分号 ;"
+  },
+  "settingsDelimiterColon": {
+    "message": "冒号 :"
+  },
+  "settingsDelimiterExclamation": {
+    "message": "感叹号 !"
+  },
+  "settingsDelimiterQuestion": {
+    "message": "问号 ?"
+  },
+  "settingsPreserveDelimiter": {
+    "message": "扩展后保留分隔符"
+  },
+  "settingsPreserveDelimiterToggle": {
+    "message": "保留分隔符"
+  },
+  "settingsPreserveTab": {
+    "message": "扩展后保留 Tab"
+  },
+  "settingsPreserveTabToggle": {
+    "message": "保留 Tab"
+  },
+  "settingsCaseSensitiveNew": {
+    "message": "新片段区分大小写"
+  },
+  "settingsCaseSensitiveDefault": {
+    "message": "默认区分大小写"
+  },
+  "settingsPrivacySites": {
+    "message": "隐私与网站"
+  },
+  "settingsDisableTelephone": {
+    "message": "在电话字段中禁用"
+  },
+  "settingsDisableEmailAddress": {
+    "message": "在电子邮件地址字段中禁用"
+  },
+  "settingsDisableEmailFields": {
+    "message": "在电子邮件字段中禁用"
+  },
+  "settingsDisableNumeric": {
+    "message": "在数字字段中禁用"
+  },
+  "settingsDisabledSites": {
+    "message": "永久禁用的网站"
+  },
+  "settingsDisabledSitesEmpty": {
+    "message": "无。使用“网站控制”禁用当前网站。"
+  },
+  "settingsReenableHost": {
+    "message": "重新启用 $1"
+  },
+  "settingsClearPauses": {
+    "message": "清除所有临时暂停"
+  },
+  "settingsAbout": {
+    "message": "关于"
+  },
+  "settingsAboutDescription": {
+    "message": "SlashText 免费且开源。浏览代码、报告问题，或在 GitHub 上贡献。"
+  },
+  "settingsFeedback": {
+    "message": "反馈"
+  },
+  "settingsProjectPrefix": {
+    "message": "属于"
+  },
+  "settingsProjectSuffix": {
+    "message": "项目。试用我们的所有工具——它们免费且开源。"
+  },
+  "settingsLocalFooter": {
+    "message": "SlashText 将所有内容存储在本地。无账号、无服务器、无跟踪。"
+  },
+  "feedbackTitle": {
+    "message": "发送反馈"
+  },
+  "feedbackSubtitle": {
+    "message": "帮助改进 SlashText"
+  },
+  "feedbackSuccess": {
+    "message": "谢谢——你的反馈已发送。"
+  },
+  "feedbackType": {
+    "message": "反馈类型"
+  },
+  "feedbackBug": {
+    "message": "错误报告"
+  },
+  "feedbackSuggestion": {
+    "message": "建议"
+  },
+  "feedbackPraise": {
+    "message": "称赞"
+  },
+  "feedbackOther": {
+    "message": "其他"
+  },
+  "feedbackDescription": {
+    "message": "描述"
+  },
+  "feedbackPlaceholder": {
+    "message": "描述你的反馈…"
+  },
+  "feedbackHoneypot": {
+    "message": "请留空"
+  },
+  "feedbackRequired": {
+    "message": "请描述你的反馈。"
+  },
+  "feedbackRequestFailed": {
+    "message": "请求失败"
+  },
+  "feedbackSendFailed": {
+    "message": "无法发送反馈。请重试。"
+  },
+  "feedbackSending": {
+    "message": "正在发送…"
+  },
+  "feedbackSend": {
+    "message": "发送反馈"
+  },
+  "siteTitle": {
+    "message": "网站控制"
+  },
+  "siteOpenWebsite": {
+    "message": "打开网站标签页以控制 SlashText 在该网站上的行为。不支持 chrome:// 等浏览器页面。"
+  },
+  "siteCurrentSite": {
+    "message": "当前网站"
+  },
+  "sitePauseSession": {
+    "message": "本会话暂停"
+  },
+  "sitePauseDescription": {
+    "message": "临时设置。浏览器关闭时清除。"
+  },
+  "sitePauseToggle": {
+    "message": "会话内暂停"
+  },
+  "siteDisablePermanent": {
+    "message": "在此处永久禁用"
+  },
+  "siteDisableDescription": {
+    "message": "覆盖 $1 上的所有片段。"
+  },
+  "siteDisableToggle": {
+    "message": "在此网站禁用"
+  },
+  "toastPausedSession": {
+    "message": "本会话已暂停。"
+  },
+  "toastResumed": {
+    "message": "已恢复。"
+  },
+  "toastDisabledSite": {
+    "message": "已在此网站禁用。"
+  },
+  "toastEnabledSite": {
+    "message": "已在此网站启用。"
+  },
+  "dataTitle": {
+    "message": "备份与数据"
+  },
+  "dataStorage": {
+    "message": "存储"
+  },
+  "dataKbUsed": {
+    "message": "已使用 $1 KB（$2%）"
+  },
+  "dataNearlyFull": {
+    "message": " — 几乎已满。请导出备份或移除大型片段。"
+  },
+  "dataJsonBackup": {
+    "message": "JSON 备份"
+  },
+  "dataExportJson": {
+    "message": "导出 JSON"
+  },
+  "dataImportJson": {
+    "message": "导入 JSON"
+  },
+  "dataPreviewCounts": {
+    "message": "$1 个片段，$2 个文件夹，$3 个标签。"
+  },
+  "dataConflictCount": {
+    "message": "$1 个冲突。"
+  },
+  "dataOnConflict": {
+    "message": "冲突时："
+  },
+  "dataKeepExisting": {
+    "message": "保留现有"
+  },
+  "dataReplaceExisting": {
+    "message": "替换现有"
+  },
+  "dataImportAsCopy": {
+    "message": "作为副本导入"
+  },
+  "dataAlsoImportSettings": {
+    "message": "同时导入设置"
+  },
+  "dataApplyImport": {
+    "message": "应用导入"
+  },
+  "dataCsvTitle": {
+    "message": "CSV（从其他工具迁移）"
+  },
+  "dataExportCsv": {
+    "message": "导出 CSV"
+  },
+  "dataImportCsv": {
+    "message": "导入 CSV"
+  },
+  "dataColumns": {
+    "message": "列：$1"
+  },
+  "dataFirstRowHeader": {
+    "message": "第一行是表头"
+  },
+  "dataColumnName": {
+    "message": "名称"
+  },
+  "dataColumnShortcut": {
+    "message": "快捷词"
+  },
+  "dataColumnContent": {
+    "message": "内容"
+  },
+  "dataColumnFolder": {
+    "message": "文件夹"
+  },
+  "dataColumnTags": {
+    "message": "标签"
+  },
+  "dataColumnDomains": {
+    "message": "域名"
+  },
+  "dataPreviewRows": {
+    "message": "预览：将导入 $1 行。"
+  },
+  "dataImportRows": {
+    "message": "导入行"
+  },
+  "dataDangerZone": {
+    "message": "危险区域"
+  },
+  "dataResetInstruction": {
+    "message": "输入 RESET 以清除所有片段、文件夹、标签和设置。此操作无法撤销，也不会创建远程备份。"
+  },
+  "dataResetPlaceholder": {
+    "message": "RESET"
+  },
+  "dataResetAria": {
+    "message": "输入 RESET 以确认"
+  },
+  "dataResetAll": {
+    "message": "重置所有数据"
+  },
+  "toastBackupExported": {
+    "message": "备份已导出。"
+  },
+  "toastImportedSnippets": {
+    "message": "已导入 $1 个片段。"
+  },
+  "toastCsvExported": {
+    "message": "CSV 已导出。"
+  },
+  "toastCsvTooLarge": {
+    "message": "CSV 文件过大（限制 5 MB）。"
+  },
+  "toastNoCsvRows": {
+    "message": "CSV 中未找到行。"
+  },
+  "toastImportedCsv": {
+    "message": "已导入 $1 个片段$2。"
+  },
+  "toastSkippedCsv": {
+    "message": "，跳过 $1 个"
+  },
+  "toastAllDataReset": {
+    "message": "所有数据已重置。"
+  },
+  "backupFileTooLarge": {
+    "message": "备份文件过大（限制 10 MB）。"
+  },
+  "backupInvalidJson": {
+    "message": "文件不是有效的 JSON。"
+  },
+  "backupInvalid": {
+    "message": "备份无效（$1 个问题$2）。"
+  },
+  "backupInvalidPlural": {
+    "message": ""
+  },
+  "snippetNew": {
+    "message": "新建片段"
+  },
+  "snippetEdit": {
+    "message": "编辑片段"
+  },
+  "snippetName": {
+    "message": "名称"
+  },
+  "snippetNamePlaceholder": {
+    "message": "邮件问候"
+  },
+  "snippetShortcut": {
+    "message": "快捷词"
+  },
+  "snippetShortcutHint": {
+    "message": "可选。不能包含空格。"
+  },
+  "snippetShortcutPlaceholder": {
+    "message": ";sig"
+  },
+  "snippetShortcutConflict": {
+    "message": "此快捷词与重叠网站上的其他已启用片段冲突。"
+  },
+  "snippetExpansion": {
+    "message": "扩展"
+  },
+  "snippetCaseSensitive": {
+    "message": "区分大小写"
+  },
+  "snippetContent": {
+    "message": "内容"
+  },
+  "snippetContentPlaceholder": {
+    "message": "你好 {{input:first_name}}，感谢你的联系。{{cursor}}"
+  },
+  "snippetFillFields": {
+    "message": "填充字段"
+  },
+  "snippetFolder": {
+    "message": "文件夹"
+  },
+  "snippetNewFolderPrompt": {
+    "message": "新文件夹名称："
+  },
+  "snippetUnfiled": {
+    "message": "未归档"
+  },
+  "snippetNewFolder": {
+    "message": "+ 新文件夹…"
+  },
+  "snippetScope": {
+    "message": "范围"
+  },
+  "snippetSpecificSites": {
+    "message": "特定网站"
+  },
+  "snippetSites": {
+    "message": "网站"
+  },
+  "snippetRemoveHost": {
+    "message": "移除 $1"
+  },
+  "snippetNoSites": {
+    "message": "尚未添加网站。"
+  },
+  "snippetDomainPlaceholder": {
+    "message": "example.com 或 *.example.com — 按 Enter"
+  },
+  "snippetTags": {
+    "message": "标签"
+  },
+  "snippetNewTagPrompt": {
+    "message": "新标签名称："
+  },
+  "snippetTagButton": {
+    "message": "+ 标签"
+  },
+  "snippetOneCursorAllowed": {
+    "message": "只允许一个 {{cursor}} 标记。"
+  },
+  "tokenMenuInsert": {
+    "message": "插入标记"
+  },
+  "tokenGroupDynamic": {
+    "message": "动态"
+  },
+  "tokenCursorPosition": {
+    "message": "光标位置"
+  },
+  "tokenSelectedText": {
+    "message": "所选文本"
+  },
+  "tokenGroupDateTime": {
+    "message": "日期和时间"
+  },
+  "tokenDateYmd": {
+    "message": "日期 (YYYY-MM-DD)"
+  },
+  "tokenTimeHm": {
+    "message": "时间 (HH:mm)"
+  },
+  "tokenDateTime": {
+    "message": "日期和时间"
+  },
+  "tokenGroupPage": {
+    "message": "页面"
+  },
+  "tokenPageTitle": {
+    "message": "页面标题"
+  },
+  "tokenPageUrl": {
+    "message": "页面 URL"
+  },
+  "tokenGroupFillIn": {
+    "message": "填充"
+  },
+  "tokenTextField": {
+    "message": "文本字段"
+  },
+  "tokenDropdownField": {
+    "message": "下拉字段"
+  },
+  "tokenGroupNested": {
+    "message": "嵌套"
+  },
+  "tokenInsertSnippetShortcut": {
+    "message": "按快捷词插入片段"
+  },
+  "starterEmailGreetingName": {
+    "message": "邮件问候"
+  },
+  "starterEmailGreetingText": {
+    "message": "你好 {{input:first_name}}，\n\n感谢你的联系。{{cursor}}"
+  },
+  "starterSignatureName": {
+    "message": "签名"
+  },
+  "starterSignatureText": {
+    "message": "此致，\n{{input:your_name}}\n{{input:title}}"
+  },
+  "starterSupportAckName": {
+    "message": "支持确认"
+  },
+  "starterSupportAckText": {
+    "message": "感谢联系我们！我们已收到你的请求，并会在一个工作日内回复。{{cursor}}"
+  },
+  "starterMeetingLinkName": {
+    "message": "会议链接"
+  },
+  "starterMeetingLinkText": {
+    "message": "你可以在这里预约合适的时间：{{input:calendar_link}}"
+  },
+  "starterCurrentDateName": {
+    "message": "当前日期"
+  },
+  "starterFirstNameLabel": {
+    "message": "名字"
+  },
+  "starterYourNameLabel": {
+    "message": "你的姓名"
+  },
+  "starterTitleLabel": {
+    "message": "职务"
+  },
+  "starterCalendarLinkLabel": {
+    "message": "日历链接"
+  },
+  "schemaFieldKey": {
+    "message": "字段键必须匹配 [a-z][a-z0-9_]{0,39}"
+  },
+  "schemaShortcutWhitespace": {
+    "message": "快捷词不能包含空白字符"
+  },
+  "schemaShortcutSlash": {
+    "message": "快捷词不能是“/”"
+  },
+  "schemaInvalidDomain": {
+    "message": "无效的域名模式"
+  },
+  "schemaSnippetRequiresContent": {
+    "message": "片段需要内容或至少一个字段"
+  },
+  "tokenNestedExceed": {
+    "message": "嵌套片段超过 $1 层"
+  },
+  "tokenMissingNested": {
+    "message": "缺少嵌套片段：$1"
+  },
+  "tokenCircularNested": {
+    "message": "循环嵌套片段引用：$1"
+  },
+  "snippetCopySuffix": {
+    "message": "副本"
+  },
+  "onboardingPageTitle": {
+    "message": "欢迎使用 SlashText"
+  },
+  "csvImportedSnippetName": {
+    "message": "导入的片段"
+  }
+}

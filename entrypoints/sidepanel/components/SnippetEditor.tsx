@@ -5,6 +5,7 @@ import { countCursorTokens, collectFields } from '@/src/domain/tokens';
 import { findShortcutCollision } from '@/src/domain/matching';
 import { sanitizeHtml, htmlToPlainText } from '@/src/utils/sanitize';
 import { nowIso } from '@/src/domain/ids';
+import { t } from '@/src/utils/i18n';
 import { Button, Field, inputClass, Toggle, Badge } from './ui';
 import { IconChevronLeft, IconTrash, IconCopy, IconStar, IconStarFilled } from './Icons';
 import { RichEditor } from './RichEditor';
@@ -95,7 +96,7 @@ export function SnippetEditor(props: Props) {
     if (!parsed.success) {
       for (const issue of parsed.error.issues) problems.push(issue.message);
     }
-    if (countCursorTokens(candidate.plainText) > 1) problems.push('Only one {{cursor}} token is allowed.');
+    if (countCursorTokens(candidate.plainText) > 1) problems.push(t('snippetOneCursorAllowed'));
     const bySc = new Map(allSnippets.filter((s) => s.shortcut).map((s) => [s.shortcut!, s] as const));
     const lookup = (sc: string) => {
       const found = bySc.get(sc);
@@ -105,7 +106,7 @@ export function SnippetEditor(props: Props) {
       { id: candidate.id, shortcut: candidate.shortcut, plainText: candidate.plainText, sanitizedHtml: candidate.sanitizedHtml, fields: candidate.fields },
       lookup,
     );
-    for (const e of fieldErrors) if (/Circular|exceed/.test(e)) problems.push(e);
+    problems.push(...fieldErrors);
     return problems;
   };
 
@@ -145,12 +146,12 @@ export function SnippetEditor(props: Props) {
   return (
     <div className="flex h-full flex-col">
       <header className="flex items-center gap-2 border-b border-neutral-200 px-3 py-2 dark:border-neutral-800">
-        <button onClick={props.onBack} aria-label="Back to list" className="rounded-lg p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+        <button onClick={props.onBack} aria-label={t('commonBackToList')} className="rounded-lg p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
           <IconChevronLeft />
         </button>
-        <h1 className="flex-1 truncate text-sm font-bold">{isNew ? 'New snippet' : 'Edit snippet'}</h1>
+        <h1 className="flex-1 truncate text-sm font-bold">{isNew ? t('snippetNew') : t('snippetEdit')}</h1>
         <button
-          aria-label={draft.favorite ? 'Unfavorite' : 'Favorite'}
+          aria-label={draft.favorite ? t('commonUnfavorite') : t('commonFavorite')}
           onClick={() => patch({ favorite: !draft.favorite })}
           className="rounded-lg p-1 text-amber-500 hover:bg-neutral-100 dark:hover:bg-neutral-800"
         >
@@ -170,74 +171,74 @@ export function SnippetEditor(props: Props) {
         ) : null}
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="Name" htmlFor="snippet-name">
+          <Field label={t('snippetName')} htmlFor="snippet-name">
             <input
               id="snippet-name"
               className={inputClass}
               value={draft.name}
               maxLength={120}
               onChange={(e) => patch({ name: e.target.value })}
-              placeholder="Email greeting"
+              placeholder={t('snippetNamePlaceholder')}
             />
           </Field>
-          <Field label="Shortcut" hint={collision ? '' : 'Optional. No spaces.'} htmlFor="snippet-shortcut">
+          <Field label={t('snippetShortcut')} hint={collision ? '' : t('snippetShortcutHint')} htmlFor="snippet-shortcut">
             <input
               id="snippet-shortcut"
               className={`${inputClass} ${collision ? 'border-amber-500' : ''}`}
               value={draft.shortcut ?? ''}
               maxLength={40}
               onChange={(e) => patch({ shortcut: e.target.value.replace(/\s/g, '') })}
-              placeholder=";sig"
+              placeholder={t('snippetShortcutPlaceholder')}
             />
             {collision ? (
               <span className="mt-1 block text-[11px] font-semibold text-amber-600">
-                This shortcut conflicts with another enabled snippet on overlapping sites.
+                {t('snippetShortcutConflict')}
               </span>
             ) : null}
           </Field>
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="Expansion" htmlFor="expansion-mode">
+          <Field label={t('snippetExpansion')} htmlFor="expansion-mode">
             <select
               id="expansion-mode"
               className={inputClass}
               value={draft.expansion.mode}
               onChange={(e) => patch({ expansion: { ...draft.expansion, mode: e.target.value as ExpansionMode } })}
             >
-              <option value="launcher_only">Launcher only (type /)</option>
-              <option value="delimiter">Delimiter (shortcut + space)</option>
-              <option value="immediate">Immediate (advanced)</option>
+              <option value="launcher_only">{t('settingsExpansionLauncherTyped')}</option>
+              <option value="delimiter">{t('settingsExpansionDelimiterTyped')}</option>
+              <option value="immediate">{t('settingsExpansionImmediateAdvanced')}</option>
             </select>
           </Field>
           <div className="flex items-end gap-4 pb-1">
             <label className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-              <Toggle checked={draft.expansion.caseSensitive} onChange={(v) => patch({ expansion: { ...draft.expansion, caseSensitive: v } })} label="Case sensitive" />
-              Case sensitive
+              <Toggle checked={draft.expansion.caseSensitive} onChange={(v) => patch({ expansion: { ...draft.expansion, caseSensitive: v } })} label={t('snippetCaseSensitive')} />
+              {t('snippetCaseSensitive')}
             </label>
             <label className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
-              <Toggle checked={draft.enabled} onChange={(v) => patch({ enabled: v })} label="Enabled" />
-              Enabled
+              <Toggle checked={draft.enabled} onChange={(v) => patch({ enabled: v })} label={t('commonEnabled')} />
+              {t('commonEnabled')}
             </label>
           </div>
         </div>
 
         <div>
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">Content</span>
+            <span className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">{t('snippetContent')}</span>
             <div className="flex items-center gap-2">
               <div className="flex rounded-lg border border-neutral-300 text-xs dark:border-neutral-700">
                 <button
                   onClick={() => changeFormat('plain')}
                   className={`rounded-l-lg px-2 py-1 ${draft.format === 'plain' ? 'bg-indigo-600 text-white' : ''}`}
                 >
-                  Plain
+                  {t('libraryPlain')}
                 </button>
                 <button
                   onClick={() => changeFormat('rich')}
                   className={`rounded-r-lg px-2 py-1 ${draft.format === 'rich' ? 'bg-indigo-600 text-white' : ''}`}
                 >
-                  Rich
+                  {t('libraryRich')}
                 </button>
               </div>
               <TokenMenu onInsert={insertIntoContent} />
@@ -254,15 +255,15 @@ export function SnippetEditor(props: Props) {
               className={`${inputClass} min-h-32 font-mono`}
               value={draft.plainText}
               onChange={(e) => patch({ plainText: e.target.value })}
-              placeholder="Hi {{input:first_name}}, thanks for reaching out.{{cursor}}"
-              aria-label="Snippet content"
+              placeholder={t('snippetContentPlaceholder')}
+              aria-label={t('richEditorSnippetContent')}
             />
           )}
         </div>
 
         <details className="rounded-lg border border-neutral-200 p-3 dark:border-neutral-800" open={draft.fields.length > 0}>
           <summary className="cursor-pointer text-xs font-semibold text-neutral-700 dark:text-neutral-300">
-            Fill-in fields {draft.fields.length > 0 ? <Badge className="ml-1 bg-indigo-100 text-indigo-700">{draft.fields.length}</Badge> : null}
+            {t('snippetFillFields')} {draft.fields.length > 0 ? <Badge className="ml-1 bg-indigo-100 text-indigo-700">{draft.fields.length}</Badge> : null}
           </summary>
           <div className="mt-3">
             <FieldsEditor fields={draft.fields} onChange={(fields: FillField[]) => patch({ fields })} />
@@ -270,31 +271,31 @@ export function SnippetEditor(props: Props) {
         </details>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="Folder" htmlFor="folder">
+          <Field label={t('snippetFolder')} htmlFor="folder">
             <select
               id="folder"
               className={inputClass}
               value={draft.folderId ?? ''}
               onChange={async (e) => {
                 if (e.target.value === '__new__') {
-                  const name = window.prompt('New folder name:');
+                  const name = window.prompt(t('snippetNewFolderPrompt'));
                   if (name) patch({ folderId: await props.onCreateFolder(name) });
                 } else {
                   patch({ folderId: e.target.value || undefined });
                 }
               }}
             >
-              <option value="">Unfiled</option>
+              <option value="">{t('snippetUnfiled')}</option>
               {folders.map((f) => (
                 <option key={f.id} value={f.id}>
                   {f.name}
                 </option>
               ))}
-              <option value="__new__">+ New folder…</option>
+              <option value="__new__">{t('snippetNewFolder')}</option>
             </select>
           </Field>
 
-          <Field label="Scope" htmlFor="scope">
+          <Field label={t('snippetScope')} htmlFor="scope">
             <select
               id="scope"
               className={inputClass}
@@ -303,29 +304,29 @@ export function SnippetEditor(props: Props) {
                 patch({ scope: e.target.value === 'global' ? { kind: 'global', domains: [] } : { kind: 'domains', domains: draft.scope.domains } })
               }
             >
-              <option value="global">All sites</option>
-              <option value="domains">Specific sites</option>
+              <option value="global">{t('commonAllSites')}</option>
+              <option value="domains">{t('snippetSpecificSites')}</option>
             </select>
           </Field>
         </div>
 
         {draft.scope.kind === 'domains' ? (
           <div>
-            <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Sites</span>
+            <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{t('snippetSites')}</span>
             <div className="mb-2 flex flex-wrap gap-1">
               {draft.scope.domains.map((d) => (
                 <span key={d} className="inline-flex items-center gap-1 rounded bg-neutral-100 px-2 py-0.5 text-xs dark:bg-neutral-800">
                   {d}
-                  <button aria-label={`Remove ${d}`} onClick={() => patch({ scope: { kind: 'domains', domains: draft.scope.domains.filter((x) => x !== d) } })}>
+                  <button aria-label={t('snippetRemoveHost', d)} onClick={() => patch({ scope: { kind: 'domains', domains: draft.scope.domains.filter((x) => x !== d) } })}>
                     ×
                   </button>
                 </span>
               ))}
-              {draft.scope.domains.length === 0 ? <span className="text-xs text-neutral-400">No sites added yet.</span> : null}
+              {draft.scope.domains.length === 0 ? <span className="text-xs text-neutral-400">{t('snippetNoSites')}</span> : null}
             </div>
             <input
               className={inputClass}
-              placeholder="example.com or *.example.com — press Enter"
+              placeholder={t('snippetDomainPlaceholder')}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
                   e.preventDefault();
@@ -338,7 +339,7 @@ export function SnippetEditor(props: Props) {
         ) : null}
 
         <div>
-          <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">Tags</span>
+          <span className="mb-1 block text-xs font-semibold text-neutral-700 dark:text-neutral-300">{t('snippetTags')}</span>
           <div className="flex flex-wrap gap-1">
             {tags.map((t) => (
               <button
@@ -355,7 +356,7 @@ export function SnippetEditor(props: Props) {
             ))}
             <button
               onClick={async () => {
-                const name = window.prompt('New tag name:');
+                const name = window.prompt(t('snippetNewTagPrompt'));
                 if (name) {
                   const id = await props.onCreateTag(name);
                   toggleTag(id);
@@ -363,7 +364,7 @@ export function SnippetEditor(props: Props) {
               }}
               className="rounded-full border border-dashed border-neutral-300 px-2.5 py-0.5 text-xs text-neutral-500 dark:border-neutral-600"
             >
-              + Tag
+              {t('snippetTagButton')}
             </button>
           </div>
         </div>
@@ -371,15 +372,15 @@ export function SnippetEditor(props: Props) {
 
       <footer className="flex items-center gap-2 border-t border-neutral-200 p-3 dark:border-neutral-800">
         <Button variant="primary" onClick={handleSave} disabled={!dirty && !isNew}>
-          Save
+          {t('commonSave')}
         </Button>
         {!isNew ? (
           <>
-            <Button variant="ghost" onClick={() => props.onDuplicate(draft)} aria-label="Duplicate">
-              <IconCopy /> Duplicate
+            <Button variant="ghost" onClick={() => props.onDuplicate(draft)} aria-label={t('commonDuplicate')}>
+              <IconCopy /> {t('commonDuplicate')}
             </Button>
-            <Button variant="ghost" className="ml-auto text-red-600" onClick={() => props.onDelete(draft.id)} aria-label="Delete">
-              <IconTrash /> Delete
+            <Button variant="ghost" className="ml-auto text-red-600" onClick={() => props.onDelete(draft.id)} aria-label={t('commonDelete')}>
+              <IconTrash /> {t('commonDelete')}
             </Button>
           </>
         ) : null}

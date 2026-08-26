@@ -9,6 +9,7 @@
  */
 import type { FillField } from './models';
 import { formatDateTime } from '../utils/datetime';
+import { t } from '../utils/i18n';
 
 export const MAX_NESTING_DEPTH = 5;
 /**
@@ -139,7 +140,7 @@ export function collectFields(
 
   const walk = (snippet: ResolvableSnippet, path: string[], depth: number) => {
     if (depth > MAX_NESTING_DEPTH) {
-      errors.push(`Nested snippets exceed ${MAX_NESTING_DEPTH} levels`);
+      errors.push(t('tokenNestedExceed', MAX_NESTING_DEPTH));
       return;
     }
     const fieldByKey = new Map(snippet.fields.map((f) => [f.key, f] as const));
@@ -153,11 +154,11 @@ export function collectFields(
       } else if (token.type === 'snippet') {
         const nested = lookup(token.shortcut);
         if (!nested) {
-          errors.push(`Missing nested snippet: ${token.shortcut}`);
+          errors.push(t('tokenMissingNested', token.shortcut));
           continue;
         }
         if (path.includes(nested.id)) {
-          errors.push(`Circular nested snippet reference: ${token.shortcut}`);
+          errors.push(t('tokenCircularNested', token.shortcut));
           continue;
         }
         walk(nested, [...path, nested.id], depth + 1);
@@ -238,16 +239,16 @@ export function resolvePlain(root: ResolvableSnippet, ctx: ResolveContext): Reso
       }
       if (token.type === 'snippet') {
         if (depth >= MAX_NESTING_DEPTH) {
-          errors.push(`Nested snippets exceed ${MAX_NESTING_DEPTH} levels`);
+          errors.push(t('tokenNestedExceed', MAX_NESTING_DEPTH));
           continue;
         }
         const nested = ctx.lookup(token.shortcut);
         if (!nested) {
-          errors.push(`Missing nested snippet: ${token.shortcut}`);
+          errors.push(t('tokenMissingNested', token.shortcut));
           continue;
         }
         if (path.includes(nested.id)) {
-          errors.push(`Circular nested snippet reference: ${token.shortcut}`);
+          errors.push(t('tokenCircularNested', token.shortcut));
           continue;
         }
         walk(nested.plainText, [...path, nested.id], depth + 1);
@@ -289,16 +290,16 @@ export function resolveHtml(root: ResolvableSnippet, ctx: ResolveContext): { htm
       }
       if (token.type === 'snippet') {
         if (depth >= MAX_NESTING_DEPTH) {
-          errors.push(`Nested snippets exceed ${MAX_NESTING_DEPTH} levels`);
+          errors.push(t('tokenNestedExceed', MAX_NESTING_DEPTH));
           continue;
         }
         const nested = ctx.lookup(token.shortcut);
         if (!nested) {
-          errors.push(`Missing nested snippet: ${token.shortcut}`);
+          errors.push(t('tokenMissingNested', token.shortcut));
           continue;
         }
         if (path.includes(nested.id)) {
-          errors.push(`Circular nested snippet reference: ${token.shortcut}`);
+          errors.push(t('tokenCircularNested', token.shortcut));
           continue;
         }
         walk(nested.sanitizedHtml ?? escapeHtml(nested.plainText), [...path, nested.id], depth + 1);

@@ -1,4 +1,5 @@
 import type { FillField } from '@/src/domain/models';
+import { t } from '@/src/utils/i18n';
 import { Button, inputClass, Toggle } from './ui';
 import { IconTrash, IconPlus } from './Icons';
 
@@ -16,11 +17,11 @@ export function FieldsEditor({
 
   const add = (kind: 'input' | 'select') => {
     const key = `field_${fields.length + 1}`;
-    const common = { key, label: `Field ${fields.length + 1}`, required: false };
+    const common = { key, label: t('fieldsDefaultTextLabel', fields.length + 1), required: false };
     const field: FillField =
       kind === 'input'
         ? { kind: 'input', ...common, multiline: false }
-        : { kind: 'select', ...common, options: [{ label: 'Option 1', value: 'Option 1' }] };
+        : { kind: 'select', ...common, options: [{ label: t('fieldsDefaultOptionLabel'), value: t('fieldsDefaultOptionLabel') }] };
     onChange([...fields, field]);
   };
 
@@ -28,7 +29,7 @@ export function FieldsEditor({
     <div className="space-y-3">
       {fields.length === 0 ? (
         <p className="text-xs text-neutral-500">
-          No fill-in fields. Add one, or reference a field in the content with{' '}
+          {t('fieldsNoFields')}{' '}
           <code className="rounded bg-neutral-100 px-1 dark:bg-neutral-800">{'{{input:key}}'}</code>.
         </p>
       ) : null}
@@ -37,11 +38,11 @@ export function FieldsEditor({
         <div key={index} className="rounded-lg border border-neutral-200 p-3 dark:border-neutral-700">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase text-neutral-400">
-              {field.kind === 'input' ? 'Text field' : 'Dropdown'}
+              {field.kind === 'input' ? t('fieldsTextField') : t('fieldsDropdown')}
             </span>
             <button
               onClick={() => remove(index)}
-              aria-label="Remove field"
+              aria-label={t('fieldsRemoveField')}
               className="text-neutral-400 hover:text-red-500"
             >
               <IconTrash width={14} height={14} />
@@ -49,7 +50,7 @@ export function FieldsEditor({
           </div>
           <div className="grid grid-cols-2 gap-2">
             <label className="block">
-              <span className="mb-1 block text-[11px] text-neutral-500">Key</span>
+              <span className="mb-1 block text-[11px] text-neutral-500">{t('fieldsKey')}</span>
               <input
                 className={inputClass}
                 value={field.key}
@@ -60,7 +61,7 @@ export function FieldsEditor({
               />
             </label>
             <label className="block">
-              <span className="mb-1 block text-[11px] text-neutral-500">Label</span>
+              <span className="mb-1 block text-[11px] text-neutral-500">{t('fieldsLabel')}</span>
               <input
                 className={inputClass}
                 value={field.label}
@@ -71,7 +72,7 @@ export function FieldsEditor({
 
           {field.kind === 'select' ? (
             <div className="mt-2">
-              <span className="mb-1 block text-[11px] text-neutral-500">Options (one per line)</span>
+              <span className="mb-1 block text-[11px] text-neutral-500">{t('fieldsOptions')}</span>
               <textarea
                 className={`${inputClass} min-h-16`}
                 value={field.options.map((o) => o.label).join('\n')}
@@ -81,13 +82,18 @@ export function FieldsEditor({
                     .map((l) => l.trim())
                     .filter(Boolean)
                     .map((l) => ({ label: l, value: l }));
-                  update(index, { ...field, options: options.length ? options : [{ label: 'Option 1', value: 'Option 1' }] });
+                  update(index, {
+                    ...field,
+                    options: options.length
+                      ? options
+                      : [{ label: t('fieldsDefaultOptionLabel'), value: t('fieldsDefaultOptionLabel') }],
+                  });
                 }}
               />
             </div>
           ) : (
             <label className="mt-2 block">
-              <span className="mb-1 block text-[11px] text-neutral-500">Placeholder</span>
+              <span className="mb-1 block text-[11px] text-neutral-500">{t('fieldsPlaceholder')}</span>
               <input
                 className={inputClass}
                 value={field.placeholder ?? ''}
@@ -101,18 +107,18 @@ export function FieldsEditor({
               <Toggle
                 checked={field.required}
                 onChange={(v) => update(index, { ...field, required: v })}
-                label="Required"
+                label={t('fieldsRequired')}
               />
-              Required
+              {t('fieldsRequired')}
             </label>
             {field.kind === 'input' ? (
               <label className="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-300">
                 <Toggle
                   checked={field.multiline}
                   onChange={(v) => update(index, { ...field, multiline: v })}
-                  label="Multiline"
+                  label={t('fieldsMultiline')}
                 />
-                Multiline
+                {t('fieldsMultiline')}
               </label>
             ) : null}
           </div>
@@ -121,10 +127,10 @@ export function FieldsEditor({
 
       <div className="flex gap-2">
         <Button variant="secondary" onClick={() => add('input')}>
-          <IconPlus width={14} height={14} /> Text field
+          <IconPlus width={14} height={14} /> {t('fieldsTextField')}
         </Button>
         <Button variant="secondary" onClick={() => add('select')}>
-          <IconPlus width={14} height={14} /> Dropdown
+          <IconPlus width={14} height={14} /> {t('fieldsDropdown')}
         </Button>
       </div>
     </div>

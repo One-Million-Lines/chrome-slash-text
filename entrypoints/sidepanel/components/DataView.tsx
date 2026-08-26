@@ -20,6 +20,7 @@ import {
 } from '@/src/import-export/csv';
 import type { BackupBundle } from '@/src/domain/models';
 import type { ImportStrategy } from '@/src/messaging/messages';
+import { t } from '@/src/utils/i18n';
 import { Button, inputClass } from './ui';
 import { IconChevronLeft } from './Icons';
 
@@ -36,6 +37,15 @@ interface Props {
   notify: (message: string, kind?: 'info' | 'success' | 'error') => void;
   onBack: () => void;
 }
+
+const CSV_COLUMN_LABEL_KEYS: Record<'name' | 'shortcut' | 'content' | 'folder' | 'tags' | 'domains', string> = {
+  name: 'dataColumnName',
+  shortcut: 'dataColumnShortcut',
+  content: 'dataColumnContent',
+  folder: 'dataColumnFolder',
+  tags: 'dataColumnTags',
+  domains: 'dataColumnDomains',
+};
 
 function download(filename: string, content: string, type: string) {
   const blob = new Blob([content], { type });
@@ -70,7 +80,7 @@ export function DataView({ library, onApplyImport, onReset, notify, onBack }: Pr
       snippets: library.snippets,
     });
     download(backupFilename(), JSON.stringify(bundle, null, 2), 'application/json');
-    notify('Backup exported.', 'success');
+    notify(t('toastBackupExported'), 'success');
   };
 
   const onJsonFile = async (file: File) => {
@@ -88,7 +98,7 @@ export function DataView({ library, onApplyImport, onReset, notify, onBack }: Pr
     if (!jsonBundle) return;
     const prepared = prepareImport(jsonBundle, library.snippets, strategy, includeSettings);
     await onApplyImport({ ...prepared, replace: false });
-    notify(`Imported ${prepared.snippets.length} snippet(s).`, 'success');
+    notify(t('toastImportedSnippets', prepared.snippets.length), 'success');
     setJsonBundle(null);
     setJsonPreview(null);
   };
@@ -99,19 +109,19 @@ export function DataView({ library, onApplyImport, onReset, notify, onBack }: Pr
       snippetsToCsv(library.snippets, library.folders, library.tags),
       'text/csv',
     );
-    notify('CSV exported.', 'success');
+    notify(t('toastCsvExported'), 'success');
   };
 
   const onCsvFile = async (file: File) => {
     if (file.size > MAX_CSV_IMPORT_BYTES) {
-      notify('CSV file is too large (limit 5 MB).', 'error');
+      notify(t('toastCsvTooLarge'), 'error');
       return;
     }
     const text = await file.text();
     const delimiter = detectDelimiter(text);
     const rows = parseCsvText(text, delimiter);
     if (rows.length === 0) {
-      notify('No rows found in CSV.', 'error');
+      notify(t('toastNoCsvRows'), 'error');
       return;
     }
     setCsvRows(rows);
@@ -145,41 +155,48 @@ export function DataView({ library, onApplyImport, onReset, notify, onBack }: Pr
       snippets: result.snippets,
       replace: false,
     });
-    notify(`Imported ${result.snippets.length} snippet(s)${result.skipped ? `, skipped ${result.skipped}` : ''}.`, 'success');
+    notify(
+      t('toastImportedCsv', [
+        result.snippets.length,
+        result.skipped ? t('toastSkippedCsv', result.skipped) : '',
+      ]),
+      'success',
+    );
     setCsvRows(null);
   };
 
   const columnOptions = (csvHasHeader ? csvHeader : (csvRows?.[0] ?? [])).map((h, i) => ({
-    label: csvHasHeader ? h || `Column ${i + 1}` : `Column ${i + 1}`,
+    label: csvHasHeader ? h || t('commonColumn', i + 1) : t('commonColumn', i + 1),
     value: i,
   }));
 
   return (
     <div className="flex h-full flex-col">
       <header className="flex items-center gap-2 border-b border-neutral-200 px-3 py-2 dark:border-neutral-800">
-        <button onClick={onBack} aria-label="Back" className="rounded-lg p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+        <button onClick={onBack} aria-label={t('commonBack')} className="rounded-lg p-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
           <IconChevronLeft />
         </button>
-        <h1 className="text-sm font-bold">Backup &amp; data</h1>
+        <h1 className="text-sm font-bold">{t('dataTitle')}</h1>
       </header>
 
       <div className="flex-1 space-y-6 overflow-y-auto p-4 text-sm">
         <section className="space-y-2">
-          <h2 className="text-[11px] font-bold uppercase tracking-wide text-neutral-400">Storage</h2>
+          <h2 className="text-[11px] font-bold uppercase tracking-wide text-neutral-400">{t('dataStorage')}</h2>
           <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-700">
             <div className={`h-full ${usagePct >= 80 ? 'bg-red-500' : 'bg-indigo-500'}`} style={{ width: `${usagePct}%` }} />
           </div>
           <p className="text-xs text-neutral-500">
-            {(library.usage.bytesInUse / 1024).toFixed(1)} KB used ({usagePct}%){usagePct >= 80 ? ' — nearly full. Export a backup or remove large snippets.' : ''}
+            {t('dataKbUsed', [(library.usage.bytesInUse / 1024).toFixed(1), usagePct])}
+            {usagePct >= 80 ? t('dataNearlyFull') : ''}
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-[11px] font-bold uppercase tracking-wide text-neutral-400">JSON backup</h2>
+          <h2 className="text-[11px] font-bold uppercase tracking-wide text-neutral-400">{t('dataJsonBackup')}</h2>
           <div className="flex gap-2">
-            <Button variant="primary" onClick={exportJson}>Export JSON</Button>
+            <Button variant="primary" onClick={exportJson}>{t('dataExportJson')}</Button>
             <label className="inline-flex cursor-pointer items-center rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
-              Import JSON
+              {t('dataImportJson')}
               <input type="file" accept="application/json,.json" className="hidden" onChange={(e) => e.target.files?.[0] && onJsonFile(e.target.files[0])} />
             </label>
           </div>
@@ -187,17 +204,21 @@ export function DataView({ library, onApplyImport, onReset, notify, onBack }: Pr
           {jsonPreview ? (
             <div className="rounded-lg border border-neutral-200 p-3 dark:border-neutral-700">
               <p className="text-xs">
-                {jsonPreview.snippetCount} snippets, {jsonPreview.folderCount} folders, {jsonPreview.tagCount} tags.
-                {jsonPreview.conflictCount > 0 ? <span className="font-semibold text-amber-600"> {jsonPreview.conflictCount} conflict(s).</span> : null}
+                {t('dataPreviewCounts', [
+                  jsonPreview.snippetCount,
+                  jsonPreview.folderCount,
+                  jsonPreview.tagCount,
+                ])}
+                {jsonPreview.conflictCount > 0 ? <span className="font-semibold text-amber-600"> {t('dataConflictCount', jsonPreview.conflictCount)}</span> : null}
               </p>
               {jsonPreview.conflictCount > 0 ? (
                 <div className="mt-2">
-                  <span className="mb-1 block text-[11px] font-semibold">On conflict:</span>
+                  <span className="mb-1 block text-[11px] font-semibold">{t('dataOnConflict')}</span>
                   <div className="flex flex-col gap-1 text-xs">
                     {(['keep', 'replace', 'copy'] as ImportStrategy[]).map((s) => (
                       <label key={s} className="flex items-center gap-2">
                         <input type="radio" name="strategy" checked={strategy === s} onChange={() => setStrategy(s)} />
-                        {s === 'keep' ? 'Keep existing' : s === 'replace' ? 'Replace existing' : 'Import as copy'}
+                        {s === 'keep' ? t('dataKeepExisting') : s === 'replace' ? t('dataReplaceExisting') : t('dataImportAsCopy')}
                       </label>
                     ))}
                   </div>
@@ -205,37 +226,44 @@ export function DataView({ library, onApplyImport, onReset, notify, onBack }: Pr
               ) : null}
               <label className="mt-2 flex items-center gap-2 text-xs">
                 <input type="checkbox" checked={includeSettings} onChange={(e) => setIncludeSettings(e.target.checked)} />
-                Also import settings
+                {t('dataAlsoImportSettings')}
               </label>
               <div className="mt-3 flex gap-2">
-                <Button variant="primary" onClick={applyJsonImport}>Apply import</Button>
-                <Button variant="ghost" onClick={() => { setJsonBundle(null); setJsonPreview(null); }}>Cancel</Button>
+                <Button variant="primary" onClick={applyJsonImport}>{t('dataApplyImport')}</Button>
+                <Button variant="ghost" onClick={() => { setJsonBundle(null); setJsonPreview(null); }}>{t('commonCancel')}</Button>
               </div>
             </div>
           ) : null}
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-[11px] font-bold uppercase tracking-wide text-neutral-400">CSV (migrate from other tools)</h2>
+          <h2 className="text-[11px] font-bold uppercase tracking-wide text-neutral-400">{t('dataCsvTitle')}</h2>
           <div className="flex gap-2">
-            <Button variant="secondary" onClick={exportCsv}>Export CSV</Button>
+            <Button variant="secondary" onClick={exportCsv}>{t('dataExportCsv')}</Button>
             <label className="inline-flex cursor-pointer items-center rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
-              Import CSV
+              {t('dataImportCsv')}
               <input type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => e.target.files?.[0] && onCsvFile(e.target.files[0])} />
             </label>
           </div>
-          <p className="text-[11px] text-neutral-500">Columns: {CSV_COLUMNS.join(', ')}</p>
+          <p className="text-[11px] text-neutral-500">
+            {t(
+              'dataColumns',
+              (['name', 'shortcut', 'content', 'folder', 'tags', 'domains'] as const)
+                .map((key) => t(CSV_COLUMN_LABEL_KEYS[key]))
+                .join(', '),
+            )}
+          </p>
 
           {csvRows ? (
             <div className="rounded-lg border border-neutral-200 p-3 dark:border-neutral-700">
               <label className="mb-2 flex items-center gap-2 text-xs">
                 <input type="checkbox" checked={csvHasHeader} onChange={(e) => setCsvHasHeader(e.target.checked)} />
-                First row is a header
+                {t('dataFirstRowHeader')}
               </label>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 {(['name', 'shortcut', 'content', 'folder', 'tags', 'domains'] as const).map((key) => (
                   <label key={key} className="flex flex-col gap-1">
-                    <span className="capitalize text-neutral-500">{key}{key === 'content' ? ' *' : ''}</span>
+                    <span className="capitalize text-neutral-500">{t(CSV_COLUMN_LABEL_KEYS[key])}{key === 'content' ? ' *' : ''}</span>
                     <select
                       className="rounded border border-neutral-300 bg-white px-1 py-1 dark:border-neutral-700 dark:bg-neutral-900"
                       value={csvMapping[key] ?? ''}
@@ -250,31 +278,31 @@ export function DataView({ library, onApplyImport, onReset, notify, onBack }: Pr
                 ))}
               </div>
               <p className="mt-2 text-[11px] text-neutral-500">
-                Preview: {(csvHasHeader ? csvRows.length - 1 : csvRows.length)} row(s) to import.
+                {t('dataPreviewRows', csvHasHeader ? csvRows.length - 1 : csvRows.length)}
               </p>
               <div className="mt-3 flex gap-2">
-                <Button variant="primary" onClick={applyCsvImport} disabled={csvMapping.content == null}>Import rows</Button>
-                <Button variant="ghost" onClick={() => setCsvRows(null)}>Cancel</Button>
+                <Button variant="primary" onClick={applyCsvImport} disabled={csvMapping.content == null}>{t('dataImportRows')}</Button>
+                <Button variant="ghost" onClick={() => setCsvRows(null)}>{t('commonCancel')}</Button>
               </div>
             </div>
           ) : null}
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-[11px] font-bold uppercase tracking-wide text-red-500">Danger zone</h2>
-          <p className="text-xs text-neutral-500">Type RESET to erase all snippets, folders, tags, and settings. This cannot be undone and creates no remote backup.</p>
+          <h2 className="text-[11px] font-bold uppercase tracking-wide text-red-500">{t('dataDangerZone')}</h2>
+          <p className="text-xs text-neutral-500">{t('dataResetInstruction')}</p>
           <div className="flex gap-2">
-            <input className={inputClass} placeholder="RESET" value={resetText} onChange={(e) => setResetText(e.target.value)} aria-label="Type RESET to confirm" />
+            <input className={inputClass} placeholder={t('dataResetPlaceholder')} value={resetText} onChange={(e) => setResetText(e.target.value)} aria-label={t('dataResetAria')} />
             <Button
               variant="danger"
               disabled={resetText !== 'RESET'}
               onClick={async () => {
                 await onReset();
                 setResetText('');
-                notify('All data was reset.', 'success');
+                notify(t('toastAllDataReset'), 'success');
               }}
             >
-              Reset all data
+              {t('dataResetAll')}
             </Button>
           </div>
         </section>

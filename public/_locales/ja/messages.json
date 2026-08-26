@@ -1,0 +1,1007 @@
+{
+  "extName": {
+    "message": "SlashText – テキスト展開とスニペット"
+  },
+  "extShortName": {
+    "message": "SlashText"
+  },
+  "extDesc": {
+    "message": "再利用できるスニペットを保存し、キーボード中心のスラッシュランチャーでどこにでも挿入。ローカル、非公開、オフライン。"
+  },
+  "actionTitle": {
+    "message": "SlashText を開く"
+  },
+  "cmdOpenSnippetSearch": {
+    "message": "スニペット検索を開く"
+  },
+  "contextMenuSaveSelection": {
+    "message": "選択したテキストをスニペットとして保存"
+  },
+  "contextMenuOpenSearch": {
+    "message": "スニペット検索を開く"
+  },
+  "commonBack": {
+    "message": "戻る"
+  },
+  "commonBackToList": {
+    "message": "一覧に戻る"
+  },
+  "commonCancel": {
+    "message": "キャンセル"
+  },
+  "commonClose": {
+    "message": "閉じる"
+  },
+  "commonConfirm": {
+    "message": "確認"
+  },
+  "commonDelete": {
+    "message": "削除"
+  },
+  "commonDiscard": {
+    "message": "破棄"
+  },
+  "commonDone": {
+    "message": "完了"
+  },
+  "commonDuplicate": {
+    "message": "複製"
+  },
+  "commonRemove": {
+    "message": "削除"
+  },
+  "commonSave": {
+    "message": "保存"
+  },
+  "commonInsert": {
+    "message": "挿入"
+  },
+  "commonEnabled": {
+    "message": "有効"
+  },
+  "commonFavorite": {
+    "message": "お気に入り"
+  },
+  "commonUnfavorite": {
+    "message": "お気に入り解除"
+  },
+  "commonRich": {
+    "message": "リッチ"
+  },
+  "commonUntitled": {
+    "message": "無題"
+  },
+  "commonAllSites": {
+    "message": "すべてのサイト"
+  },
+  "commonNone": {
+    "message": "なし。"
+  },
+  "commonLoading": {
+    "message": "読み込み中…"
+  },
+  "commonColumn": {
+    "message": "列 $1"
+  },
+  "commonOption1": {
+    "message": "オプション 1"
+  },
+  "commonField": {
+    "message": "フィールド $1"
+  },
+  "toastSnippetSaved": {
+    "message": "スニペットを保存しました。"
+  },
+  "toastSnippetDeleted": {
+    "message": "スニペットを削除しました。"
+  },
+  "toastSnippetDuplicated": {
+    "message": "スニペットを複製しました。"
+  },
+  "toastClearedTemporaryPauses": {
+    "message": "一時停止を解除しました。"
+  },
+  "confirmDeleteSnippetTitle": {
+    "message": "スニペットを削除しますか？"
+  },
+  "confirmDeleteSnippetMessage": {
+    "message": "このスニペットは完全に削除されます。元に戻せません。"
+  },
+  "confirmDiscardChangesTitle": {
+    "message": "変更を破棄しますか？"
+  },
+  "confirmDiscardChangesMessage": {
+    "message": "未保存の変更があります。保存せずに移動しますか？"
+  },
+  "onboardingDemoEmailGreeting": {
+    "message": "メールの挨拶"
+  },
+  "onboardingDemoEmailPreview": {
+    "message": "こんにちは、ご連絡ありがとうございます。"
+  },
+  "onboardingDemoSignature": {
+    "message": "署名"
+  },
+  "onboardingDemoSignaturePreview": {
+    "message": "よろしくお願いします、Alex"
+  },
+  "onboardingDemoCurrentDate": {
+    "message": "現在の日付"
+  },
+  "onboardingDemoInitialText": {
+    "message": "スラッシュを入力して試す:  "
+  },
+  "onboardingDemoAria": {
+    "message": "対話型デモフィールド"
+  },
+  "onboardingTagline": {
+    "message": "文章を別サービスに渡さず、入力を減らせます。"
+  },
+  "onboardingPrivacyTitle": {
+    "message": "100% ローカル・プライベート"
+  },
+  "onboardingPrivacySnippetStorage": {
+    "message": "各スニペットと設定はブラウザ内にのみ保存されます。"
+  },
+  "onboardingPrivacyNoAccount": {
+    "message": "アカウントなし、サーバーなし、分析なし、追跡なし。ずっとです。"
+  },
+  "onboardingPrivacyCursor": {
+    "message": "拡張機能はショートカット照合のためにカーソル周辺の小さな範囲だけを読み取り、入力内容を記録しません。"
+  },
+  "onboardingPrivacyAccess": {
+    "message": "ページへのアクセスは、指定した場所にスニペットを挿入するためだけに使われます。"
+  },
+  "onboardingTryTitle": {
+    "message": "スラッシュランチャーを試す"
+  },
+  "onboardingTryInstruction": {
+    "message": "ボックスをクリックし、/ を入力してから矢印キーと Enter を使います。"
+  },
+  "onboardingStarterTitle": {
+    "message": "いくつかのスニペットから開始"
+  },
+  "onboardingStarterDescription": {
+    "message": "これらは拡張機能に同梱されており、インストールを選択した後にのみ保存されます。"
+  },
+  "onboardingInstalled": {
+    "message": "✓ インストール済み"
+  },
+  "onboardingInstallOne": {
+    "message": "1 件のスニペットをインストール"
+  },
+  "onboardingInstallMany": {
+    "message": "$1 件のスニペットをインストール"
+  },
+  "onboardingOpenSlashText": {
+    "message": "SlashText を開く"
+  },
+  "onboardingGoodToKnowTitle": {
+    "message": "知っておくと便利"
+  },
+  "onboardingGoodPages": {
+    "message": "SlashText は通常のウェブページで動作します。chrome://、Chrome ウェブストア、他の拡張機能のページなどのブラウザページは、すべての拡張機能で利用できません。"
+  },
+  "onboardingGoodSensitive": {
+    "message": "パスワード、支払い、ワンタイムコードのフィールドでは決して有効になりません。"
+  },
+  "onboardingGoodImport": {
+    "message": "すでに他の場所にスニペットがありますか？SlashText → バックアップとデータを開いて JSON または CSV をインポートできます。"
+  },
+  "onboardingFooter": {
+    "message": "オープンソース · MIT ライセンス · 完全オフラインで動作"
+  },
+  "launcherAriaLabel": {
+    "message": "スニペットランチャー"
+  },
+  "launcherNavigate": {
+    "message": "移動"
+  },
+  "launcherInsert": {
+    "message": "挿入"
+  },
+  "launcherClose": {
+    "message": "閉じる"
+  },
+  "launcherNoSnippetsFound": {
+    "message": "スニペットが見つかりません"
+  },
+  "launcherBadgeFavorite": {
+    "message": "お気に入り"
+  },
+  "launcherBadgeRichText": {
+    "message": "リッチテキスト"
+  },
+  "launcherBadgeHasFields": {
+    "message": "入力フィールドあり"
+  },
+  "launcherBadgeSiteSpecific": {
+    "message": "サイト固有"
+  },
+  "fillFormAriaLabel": {
+    "message": "$1 を入力"
+  },
+  "fillFormDefaultTitle": {
+    "message": "スニペットを完成"
+  },
+  "fillFormSubtitle": {
+    "message": "下のフィールドを入力してから挿入します。"
+  },
+  "fillFormShortcutHint": {
+    "message": "Enter で挿入 · Esc でキャンセル"
+  },
+  "fillFormRequiredError": {
+    "message": "このフィールドは必須です。"
+  },
+  "notifyFormattedBlocked": {
+    "message": "このエディターは書式付き挿入をブロックしました。代わりにプレーンテキストを挿入しました。"
+  },
+  "notifyInsertionFailed": {
+    "message": "スニペットを挿入できませんでした。ショートカット文字列は変更されていません。"
+  },
+  "librarySiteControls": {
+    "message": "サイト制御"
+  },
+  "libraryBackupData": {
+    "message": "バックアップとデータ"
+  },
+  "librarySettings": {
+    "message": "設定"
+  },
+  "librarySearchPlaceholder": {
+    "message": "スニペットを検索…"
+  },
+  "librarySearchAria": {
+    "message": "スニペットを検索"
+  },
+  "libraryNew": {
+    "message": "新規"
+  },
+  "libraryStatusAll": {
+    "message": "すべて"
+  },
+  "libraryStatusFavorites": {
+    "message": "お気に入り"
+  },
+  "libraryStatusDisabled": {
+    "message": "無効"
+  },
+  "libraryHideFilters": {
+    "message": "フィルターを隠す"
+  },
+  "libraryMoreFilters": {
+    "message": "その他のフィルター"
+  },
+  "libraryAllFolders": {
+    "message": "すべてのフォルダー"
+  },
+  "libraryAllTags": {
+    "message": "すべてのタグ"
+  },
+  "libraryAnyScope": {
+    "message": "任意の範囲"
+  },
+  "libraryGlobalOnly": {
+    "message": "グローバルのみ"
+  },
+  "librarySiteSpecific": {
+    "message": "サイト固有"
+  },
+  "libraryAnyFormat": {
+    "message": "任意の形式"
+  },
+  "libraryPlain": {
+    "message": "プレーン"
+  },
+  "libraryRich": {
+    "message": "リッチ"
+  },
+  "librarySortName": {
+    "message": "並べ替え: 名前"
+  },
+  "librarySortUpdated": {
+    "message": "並べ替え: 最近更新"
+  },
+  "librarySortShortcut": {
+    "message": "並べ替え: ショートカット"
+  },
+  "libraryHasFields": {
+    "message": "入力フィールドあり"
+  },
+  "libraryNoFilterMatches": {
+    "message": "フィルターに一致するスニペットはありません。"
+  },
+  "libraryNoSnippetsYet": {
+    "message": "まだスニペットはありません。"
+  },
+  "libraryCreateFirst": {
+    "message": "最初のスニペットを作成"
+  },
+  "fieldsNoFields": {
+    "message": "入力フィールドはありません。追加するか、内容内で次の形式でフィールドを参照してください"
+  },
+  "fieldsTextField": {
+    "message": "テキストフィールド"
+  },
+  "fieldsDropdown": {
+    "message": "ドロップダウン"
+  },
+  "fieldsRemoveField": {
+    "message": "フィールドを削除"
+  },
+  "fieldsKey": {
+    "message": "キー"
+  },
+  "fieldsLabel": {
+    "message": "ラベル"
+  },
+  "fieldsOptions": {
+    "message": "オプション（1 行に 1 つ）"
+  },
+  "fieldsPlaceholder": {
+    "message": "プレースホルダー"
+  },
+  "fieldsRequired": {
+    "message": "必須"
+  },
+  "fieldsMultiline": {
+    "message": "複数行"
+  },
+  "fieldsDefaultTextLabel": {
+    "message": "フィールド $1"
+  },
+  "fieldsDefaultOptionLabel": {
+    "message": "オプション 1"
+  },
+  "richEditorSnippetContent": {
+    "message": "スニペットの内容"
+  },
+  "richEditorFormatting": {
+    "message": "書式設定"
+  },
+  "richEditorLinkPrompt": {
+    "message": "リンク URL（http、https、mailto）:"
+  },
+  "richEditorInvalidLink": {
+    "message": "http、https、mailto のリンクのみ使用できます。"
+  },
+  "richEditorBold": {
+    "message": "太字"
+  },
+  "richEditorItalic": {
+    "message": "斜体"
+  },
+  "richEditorUnderline": {
+    "message": "下線"
+  },
+  "richEditorStrikethrough": {
+    "message": "取り消し線"
+  },
+  "richEditorInlineCode": {
+    "message": "インラインコード"
+  },
+  "richEditorBulletList": {
+    "message": "箇条書きリスト"
+  },
+  "richEditorBulletListButton": {
+    "message": "• リスト"
+  },
+  "richEditorNumberedList": {
+    "message": "番号付きリスト"
+  },
+  "richEditorNumberedListButton": {
+    "message": "1. リスト"
+  },
+  "richEditorCodeBlock": {
+    "message": "コードブロック"
+  },
+  "richEditorCodeBlockButton": {
+    "message": "コード"
+  },
+  "richEditorLink": {
+    "message": "リンク"
+  },
+  "settingsTitle": {
+    "message": "設定"
+  },
+  "settingsGeneral": {
+    "message": "一般"
+  },
+  "settingsEnableEverywhere": {
+    "message": "SlashText をすべての場所で有効化"
+  },
+  "settingsEnableGlobally": {
+    "message": "全体で有効化"
+  },
+  "settingsLauncherCharacter": {
+    "message": "ランチャー文字"
+  },
+  "settingsLauncherCharacterHint": {
+    "message": "ランチャーを開くキーです。既定値は / です。"
+  },
+  "settingsOpenEmpty": {
+    "message": "空の検索でランチャーを開く"
+  },
+  "settingsOpenEmptyToggle": {
+    "message": "空の検索で開く"
+  },
+  "settingsChooseTab": {
+    "message": "Tab で結果を選択"
+  },
+  "settingsSelectTab": {
+    "message": "Tab で選択"
+  },
+  "settingsTheme": {
+    "message": "テーマ"
+  },
+  "settingsThemeSystem": {
+    "message": "システム設定"
+  },
+  "settingsThemeLight": {
+    "message": "ライト"
+  },
+  "settingsThemeDark": {
+    "message": "ダーク"
+  },
+  "settingsDensity": {
+    "message": "密度"
+  },
+  "settingsDensityComfortable": {
+    "message": "ゆったり"
+  },
+  "settingsDensityCompact": {
+    "message": "コンパクト"
+  },
+  "settingsLocale": {
+    "message": "ロケール"
+  },
+  "settingsLocaleHint": {
+    "message": "空欄 = ブラウザ既定"
+  },
+  "settingsTimezone": {
+    "message": "タイムゾーン"
+  },
+  "settingsTimezoneHint": {
+    "message": "空欄 = システム"
+  },
+  "settingsDirectExpansion": {
+    "message": "直接展開"
+  },
+  "settingsDefaultExpansion": {
+    "message": "新しいスニペットの既定展開モード"
+  },
+  "settingsExpansionLauncher": {
+    "message": "ランチャーのみ"
+  },
+  "settingsExpansionLauncherTyped": {
+    "message": "ランチャーのみ（/ を入力）"
+  },
+  "settingsExpansionDelimiter": {
+    "message": "区切り文字"
+  },
+  "settingsExpansionDelimiterTyped": {
+    "message": "区切り文字（ショートカット + スペース）"
+  },
+  "settingsExpansionImmediate": {
+    "message": "即時"
+  },
+  "settingsExpansionImmediateAdvanced": {
+    "message": "即時（詳細）"
+  },
+  "settingsDelimiters": {
+    "message": "区切り文字"
+  },
+  "settingsDelimiterSpace": {
+    "message": "スペース"
+  },
+  "settingsDelimiterEnter": {
+    "message": "Enter キー"
+  },
+  "settingsDelimiterTab": {
+    "message": "Tab キー"
+  },
+  "settingsDelimiterPeriod": {
+    "message": "ピリオド ."
+  },
+  "settingsDelimiterComma": {
+    "message": "カンマ ,"
+  },
+  "settingsDelimiterSemicolon": {
+    "message": "セミコロン ;"
+  },
+  "settingsDelimiterColon": {
+    "message": "コロン :"
+  },
+  "settingsDelimiterExclamation": {
+    "message": "感嘆符 !"
+  },
+  "settingsDelimiterQuestion": {
+    "message": "疑問符 ?"
+  },
+  "settingsPreserveDelimiter": {
+    "message": "展開後に区切り文字を残す"
+  },
+  "settingsPreserveDelimiterToggle": {
+    "message": "区切り文字を残す"
+  },
+  "settingsPreserveTab": {
+    "message": "展開後に Tab を残す"
+  },
+  "settingsPreserveTabToggle": {
+    "message": "Tab を残す"
+  },
+  "settingsCaseSensitiveNew": {
+    "message": "新しいスニペットは大文字小文字を区別"
+  },
+  "settingsCaseSensitiveDefault": {
+    "message": "既定で大文字小文字を区別"
+  },
+  "settingsPrivacySites": {
+    "message": "プライバシーとサイト"
+  },
+  "settingsDisableTelephone": {
+    "message": "電話番号フィールドで無効化"
+  },
+  "settingsDisableEmailAddress": {
+    "message": "メールアドレスフィールドで無効化"
+  },
+  "settingsDisableEmailFields": {
+    "message": "メールフィールドで無効化"
+  },
+  "settingsDisableNumeric": {
+    "message": "数値フィールドで無効化"
+  },
+  "settingsDisabledSites": {
+    "message": "恒久的に無効化したサイト"
+  },
+  "settingsDisabledSitesEmpty": {
+    "message": "なし。「サイト制御」で現在のサイトを無効化できます。"
+  },
+  "settingsReenableHost": {
+    "message": "$1 を再有効化"
+  },
+  "settingsClearPauses": {
+    "message": "すべての一時停止を解除"
+  },
+  "settingsAbout": {
+    "message": "概要"
+  },
+  "settingsAboutDescription": {
+    "message": "SlashText は無料のオープンソースです。GitHub でコードを確認し、問題を報告したり貢献したりできます。"
+  },
+  "settingsFeedback": {
+    "message": "フィードバック"
+  },
+  "settingsProjectPrefix": {
+    "message": "次のプロジェクトの一部です:"
+  },
+  "settingsProjectSuffix": {
+    "message": "すべてのツールをお試しください。無料でオープンソースです。"
+  },
+  "settingsLocalFooter": {
+    "message": "SlashText はすべてをローカルに保存します。アカウントなし、サーバーなし、追跡なし。"
+  },
+  "feedbackTitle": {
+    "message": "フィードバックを送信"
+  },
+  "feedbackSubtitle": {
+    "message": "SlashText の改善にご協力ください"
+  },
+  "feedbackSuccess": {
+    "message": "ありがとうございます。フィードバックを送信しました。"
+  },
+  "feedbackType": {
+    "message": "フィードバックの種類"
+  },
+  "feedbackBug": {
+    "message": "バグ報告"
+  },
+  "feedbackSuggestion": {
+    "message": "提案"
+  },
+  "feedbackPraise": {
+    "message": "称賛"
+  },
+  "feedbackOther": {
+    "message": "その他"
+  },
+  "feedbackDescription": {
+    "message": "説明"
+  },
+  "feedbackPlaceholder": {
+    "message": "フィードバックを入力…"
+  },
+  "feedbackHoneypot": {
+    "message": "ここは空のままにしてください"
+  },
+  "feedbackRequired": {
+    "message": "フィードバックを入力してください。"
+  },
+  "feedbackRequestFailed": {
+    "message": "リクエストに失敗しました"
+  },
+  "feedbackSendFailed": {
+    "message": "フィードバックを送信できませんでした。もう一度お試しください。"
+  },
+  "feedbackSending": {
+    "message": "送信中…"
+  },
+  "feedbackSend": {
+    "message": "フィードバックを送信"
+  },
+  "siteTitle": {
+    "message": "サイト制御"
+  },
+  "siteOpenWebsite": {
+    "message": "そのサイトで SlashText を制御するにはウェブサイトのタブを開いてください。chrome:// などのブラウザページは未対応です。"
+  },
+  "siteCurrentSite": {
+    "message": "現在のサイト"
+  },
+  "sitePauseSession": {
+    "message": "このセッションで一時停止"
+  },
+  "sitePauseDescription": {
+    "message": "一時的な設定です。ブラウザを閉じると解除されます。"
+  },
+  "sitePauseToggle": {
+    "message": "セッション中に一時停止"
+  },
+  "siteDisablePermanent": {
+    "message": "ここで恒久的に無効化"
+  },
+  "siteDisableDescription": {
+    "message": "$1 上のすべてのスニペットを上書きします。"
+  },
+  "siteDisableToggle": {
+    "message": "このサイトで無効化"
+  },
+  "toastPausedSession": {
+    "message": "このセッションで一時停止しました。"
+  },
+  "toastResumed": {
+    "message": "再開しました。"
+  },
+  "toastDisabledSite": {
+    "message": "このサイトで無効化しました。"
+  },
+  "toastEnabledSite": {
+    "message": "このサイトで有効化しました。"
+  },
+  "dataTitle": {
+    "message": "バックアップとデータ"
+  },
+  "dataStorage": {
+    "message": "ストレージ"
+  },
+  "dataKbUsed": {
+    "message": "$1 KB 使用中（$2%）"
+  },
+  "dataNearlyFull": {
+    "message": " — ほぼ満杯です。バックアップをエクスポートするか、大きなスニペットを削除してください。"
+  },
+  "dataJsonBackup": {
+    "message": "JSON バックアップ"
+  },
+  "dataExportJson": {
+    "message": "JSON をエクスポート"
+  },
+  "dataImportJson": {
+    "message": "JSON をインポート"
+  },
+  "dataPreviewCounts": {
+    "message": "$1 件のスニペット、$2 件のフォルダー、$3 件のタグ。"
+  },
+  "dataConflictCount": {
+    "message": "$1 件の競合。"
+  },
+  "dataOnConflict": {
+    "message": "競合時:"
+  },
+  "dataKeepExisting": {
+    "message": "既存を保持"
+  },
+  "dataReplaceExisting": {
+    "message": "既存を置換"
+  },
+  "dataImportAsCopy": {
+    "message": "コピーとしてインポート"
+  },
+  "dataAlsoImportSettings": {
+    "message": "設定もインポート"
+  },
+  "dataApplyImport": {
+    "message": "インポートを適用"
+  },
+  "dataCsvTitle": {
+    "message": "CSV（他のツールから移行）"
+  },
+  "dataExportCsv": {
+    "message": "CSV をエクスポート"
+  },
+  "dataImportCsv": {
+    "message": "CSV をインポート"
+  },
+  "dataColumns": {
+    "message": "列: $1"
+  },
+  "dataFirstRowHeader": {
+    "message": "最初の行をヘッダーにする"
+  },
+  "dataColumnName": {
+    "message": "名前"
+  },
+  "dataColumnShortcut": {
+    "message": "ショートカット"
+  },
+  "dataColumnContent": {
+    "message": "内容"
+  },
+  "dataColumnFolder": {
+    "message": "フォルダー"
+  },
+  "dataColumnTags": {
+    "message": "タグ"
+  },
+  "dataColumnDomains": {
+    "message": "ドメイン"
+  },
+  "dataPreviewRows": {
+    "message": "プレビュー: $1 行をインポートします。"
+  },
+  "dataImportRows": {
+    "message": "行をインポート"
+  },
+  "dataDangerZone": {
+    "message": "危険ゾーン"
+  },
+  "dataResetInstruction": {
+    "message": "RESET と入力すると、すべてのスニペット、フォルダー、タグ、設定を消去します。元に戻せず、リモートバックアップも作成されません。"
+  },
+  "dataResetPlaceholder": {
+    "message": "RESET"
+  },
+  "dataResetAria": {
+    "message": "確認のため RESET と入力"
+  },
+  "dataResetAll": {
+    "message": "すべてのデータをリセット"
+  },
+  "toastBackupExported": {
+    "message": "バックアップをエクスポートしました。"
+  },
+  "toastImportedSnippets": {
+    "message": "$1 件のスニペットをインポートしました。"
+  },
+  "toastCsvExported": {
+    "message": "CSV をエクスポートしました。"
+  },
+  "toastCsvTooLarge": {
+    "message": "CSV ファイルが大きすぎます（上限 5 MB）。"
+  },
+  "toastNoCsvRows": {
+    "message": "CSV に行が見つかりません。"
+  },
+  "toastImportedCsv": {
+    "message": "$1 件のスニペットをインポートしました$2。"
+  },
+  "toastSkippedCsv": {
+    "message": "、$1 件をスキップ"
+  },
+  "toastAllDataReset": {
+    "message": "すべてのデータをリセットしました。"
+  },
+  "backupFileTooLarge": {
+    "message": "バックアップファイルが大きすぎます（上限 10 MB）。"
+  },
+  "backupInvalidJson": {
+    "message": "ファイルは有効な JSON ではありません。"
+  },
+  "backupInvalid": {
+    "message": "バックアップが無効です（$1 件の問題$2）。"
+  },
+  "backupInvalidPlural": {
+    "message": ""
+  },
+  "snippetNew": {
+    "message": "新しいスニペット"
+  },
+  "snippetEdit": {
+    "message": "スニペットを編集"
+  },
+  "snippetName": {
+    "message": "名前"
+  },
+  "snippetNamePlaceholder": {
+    "message": "メールの挨拶"
+  },
+  "snippetShortcut": {
+    "message": "ショートカット"
+  },
+  "snippetShortcutHint": {
+    "message": "任意。スペースは使用できません。"
+  },
+  "snippetShortcutPlaceholder": {
+    "message": ";署名"
+  },
+  "snippetShortcutConflict": {
+    "message": "このショートカットは、重複するサイトで有効な別のスニペットと競合します。"
+  },
+  "snippetExpansion": {
+    "message": "展開"
+  },
+  "snippetCaseSensitive": {
+    "message": "大文字小文字を区別"
+  },
+  "snippetContent": {
+    "message": "内容"
+  },
+  "snippetContentPlaceholder": {
+    "message": "こんにちは {{input:first_name}}、ご連絡ありがとうございます。{{cursor}}"
+  },
+  "snippetFillFields": {
+    "message": "入力フィールド"
+  },
+  "snippetFolder": {
+    "message": "フォルダー"
+  },
+  "snippetNewFolderPrompt": {
+    "message": "新しいフォルダー名:"
+  },
+  "snippetUnfiled": {
+    "message": "未分類"
+  },
+  "snippetNewFolder": {
+    "message": "+ 新しいフォルダー…"
+  },
+  "snippetScope": {
+    "message": "範囲"
+  },
+  "snippetSpecificSites": {
+    "message": "特定のサイト"
+  },
+  "snippetSites": {
+    "message": "サイト"
+  },
+  "snippetRemoveHost": {
+    "message": "$1 を削除"
+  },
+  "snippetNoSites": {
+    "message": "まだサイトが追加されていません。"
+  },
+  "snippetDomainPlaceholder": {
+    "message": "example.com または *.example.com — Enter を押す"
+  },
+  "snippetTags": {
+    "message": "タグ"
+  },
+  "snippetNewTagPrompt": {
+    "message": "新しいタグ名:"
+  },
+  "snippetTagButton": {
+    "message": "+ タグ"
+  },
+  "snippetOneCursorAllowed": {
+    "message": "{{cursor}} トークンは 1 つだけ使用できます。"
+  },
+  "tokenMenuInsert": {
+    "message": "トークンを挿入"
+  },
+  "tokenGroupDynamic": {
+    "message": "動的"
+  },
+  "tokenCursorPosition": {
+    "message": "カーソル位置"
+  },
+  "tokenSelectedText": {
+    "message": "選択テキスト"
+  },
+  "tokenGroupDateTime": {
+    "message": "日付と時刻"
+  },
+  "tokenDateYmd": {
+    "message": "日付 (YYYY-MM-DD)"
+  },
+  "tokenTimeHm": {
+    "message": "時刻 (HH:mm)"
+  },
+  "tokenDateTime": {
+    "message": "日付と時刻"
+  },
+  "tokenGroupPage": {
+    "message": "ページ"
+  },
+  "tokenPageTitle": {
+    "message": "ページタイトル"
+  },
+  "tokenPageUrl": {
+    "message": "ページ URL"
+  },
+  "tokenGroupFillIn": {
+    "message": "入力"
+  },
+  "tokenTextField": {
+    "message": "テキストフィールド"
+  },
+  "tokenDropdownField": {
+    "message": "ドロップダウンフィールド"
+  },
+  "tokenGroupNested": {
+    "message": "ネスト"
+  },
+  "tokenInsertSnippetShortcut": {
+    "message": "ショートカットでスニペットを挿入"
+  },
+  "starterEmailGreetingName": {
+    "message": "メールの挨拶"
+  },
+  "starterEmailGreetingText": {
+    "message": "こんにちは {{input:first_name}}、\n\nご連絡ありがとうございます。{{cursor}}"
+  },
+  "starterSignatureName": {
+    "message": "署名"
+  },
+  "starterSignatureText": {
+    "message": "よろしくお願いします、\n{{input:your_name}}\n{{input:title}}"
+  },
+  "starterSupportAckName": {
+    "message": "サポート受付"
+  },
+  "starterSupportAckText": {
+    "message": "お問い合わせありがとうございます。ご依頼を受け付けました。1 営業日以内にご連絡します。{{cursor}}"
+  },
+  "starterMeetingLinkName": {
+    "message": "会議リンク"
+  },
+  "starterMeetingLinkText": {
+    "message": "ご都合のよい時間をこちらから予約できます: {{input:calendar_link}}"
+  },
+  "starterCurrentDateName": {
+    "message": "現在の日付"
+  },
+  "starterFirstNameLabel": {
+    "message": "名"
+  },
+  "starterYourNameLabel": {
+    "message": "あなたの名前"
+  },
+  "starterTitleLabel": {
+    "message": "肩書き"
+  },
+  "starterCalendarLinkLabel": {
+    "message": "カレンダーリンク"
+  },
+  "schemaFieldKey": {
+    "message": "フィールドキーは [a-z][a-z0-9_]{0,39} に一致する必要があります"
+  },
+  "schemaShortcutWhitespace": {
+    "message": "ショートカットに空白は使用できません"
+  },
+  "schemaShortcutSlash": {
+    "message": "ショートカットを「/」にはできません"
+  },
+  "schemaInvalidDomain": {
+    "message": "ドメインパターンが無効です"
+  },
+  "schemaSnippetRequiresContent": {
+    "message": "スニペットには内容または 1 つ以上のフィールドが必要です"
+  },
+  "tokenNestedExceed": {
+    "message": "ネストされたスニペットが $1 階層を超えています"
+  },
+  "tokenMissingNested": {
+    "message": "ネストされたスニペットが見つかりません: $1"
+  },
+  "tokenCircularNested": {
+    "message": "ネストされたスニペットの循環参照: $1"
+  },
+  "snippetCopySuffix": {
+    "message": "コピー"
+  },
+  "onboardingPageTitle": {
+    "message": "SlashText へようこそ"
+  },
+  "csvImportedSnippetName": {
+    "message": "インポートしたスニペット"
+  }
+}

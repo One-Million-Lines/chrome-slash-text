@@ -3,29 +3,74 @@ import { rankLauncherEntries } from '@/src/domain/matching';
 import { loadStarterSnippets } from '@/src/domain/starter';
 import { actions } from '@/src/ui/actions';
 import { applyTheme } from '@/src/ui/theme';
+import { t } from '@/src/utils/i18n';
 import type { Snippet, SnippetSnapshotEntry } from '@/src/domain/models';
-
-const DEMO_ENTRIES: SnippetSnapshotEntry[] = [
-  { id: '1', name: 'Email greeting', shortcut: ';hi', format: 'plain', favorite: true, scopeKind: 'global', domainScoped: false, expansionMode: 'launcher_only', caseSensitive: false, hasFields: true, preview: 'Hi there, thanks for reaching out.', searchText: 'email greeting ;hi hi there thanks' },
-  { id: '2', name: 'Signature', shortcut: ';sig', format: 'plain', favorite: false, scopeKind: 'global', domainScoped: false, expansionMode: 'launcher_only', caseSensitive: false, hasFields: false, preview: 'Best regards, Alex', searchText: 'signature ;sig best regards' },
-  { id: '3', name: 'Current date', shortcut: ';date', format: 'plain', favorite: false, scopeKind: 'global', domainScoped: false, expansionMode: 'launcher_only', caseSensitive: false, hasFields: false, preview: new Date().toISOString().slice(0, 10), searchText: 'current date ;date' },
-];
-
-const DEMO_TEXT: Record<string, string> = {
-  '1': 'Hi there, thanks for reaching out. ',
-  '2': 'Best regards,\nAlex',
-  '3': new Date().toISOString().slice(0, 10),
-};
 
 /** Self-contained launcher demo (the real content script does not run on extension pages). */
 function DemoField() {
-  const [value, setValue] = useState('Type a slash to try it:  ');
+  const date = new Date().toISOString().slice(0, 10);
+  const demoEntries = useMemo<SnippetSnapshotEntry[]>(
+    () => [
+      {
+        id: '1',
+        name: t('onboardingDemoEmailGreeting'),
+        shortcut: ';hi',
+        format: 'plain',
+        favorite: true,
+        scopeKind: 'global',
+        domainScoped: false,
+        expansionMode: 'launcher_only',
+        caseSensitive: false,
+        hasFields: true,
+        preview: t('onboardingDemoEmailPreview'),
+        searchText: `${t('onboardingDemoEmailGreeting')} ;hi ${t('onboardingDemoEmailPreview')}`,
+      },
+      {
+        id: '2',
+        name: t('onboardingDemoSignature'),
+        shortcut: ';sig',
+        format: 'plain',
+        favorite: false,
+        scopeKind: 'global',
+        domainScoped: false,
+        expansionMode: 'launcher_only',
+        caseSensitive: false,
+        hasFields: false,
+        preview: t('onboardingDemoSignaturePreview'),
+        searchText: `${t('onboardingDemoSignature')} ;sig ${t('onboardingDemoSignaturePreview')}`,
+      },
+      {
+        id: '3',
+        name: t('onboardingDemoCurrentDate'),
+        shortcut: ';date',
+        format: 'plain',
+        favorite: false,
+        scopeKind: 'global',
+        domainScoped: false,
+        expansionMode: 'launcher_only',
+        caseSensitive: false,
+        hasFields: false,
+        preview: date,
+        searchText: `${t('onboardingDemoCurrentDate')} ;date`,
+      },
+    ],
+    [date],
+  );
+  const demoText = useMemo<Record<string, string>>(
+    () => ({
+      '1': `${t('onboardingDemoEmailPreview')} `,
+      '2': t('onboardingDemoSignaturePreview').replace(', ', ',\n'),
+      '3': date,
+    }),
+    [date],
+  );
+  const [value, setValue] = useState(t('onboardingDemoInitialText'));
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
   const taRef = useRef<HTMLTextAreaElement>(null);
 
-  const results = useMemo(() => rankLauncherEntries(DEMO_ENTRIES, query, 5), [query]);
+  const results = useMemo(() => rankLauncherEntries(demoEntries, query, 5), [demoEntries, query]);
 
   const recompute = (text: string, caret: number) => {
     const before = text.slice(0, caret);
@@ -45,7 +90,7 @@ function DemoField() {
     const caret = ta.selectionEnd ?? value.length;
     const before = value.slice(0, caret);
     const start = before.lastIndexOf('/');
-    const next = value.slice(0, start) + (DEMO_TEXT[entry.id] ?? '') + value.slice(caret);
+    const next = value.slice(0, start) + (demoText[entry.id] ?? '') + value.slice(caret);
     setValue(next);
     setOpen(false);
     setTimeout(() => ta.focus(), 0);
@@ -68,7 +113,7 @@ function DemoField() {
           else if (e.key === 'Escape') { setOpen(false); }
         }}
         className="min-h-28 w-full rounded-xl border border-neutral-300 bg-white p-3 font-mono text-sm shadow-inner focus:border-indigo-500 focus:outline-none dark:border-neutral-700 dark:bg-neutral-900"
-        aria-label="Interactive demo field"
+        aria-label={t('onboardingDemoAria')}
       />
       {open && results.length > 0 ? (
         <ul className="absolute left-3 top-14 z-10 w-72 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-700 dark:bg-neutral-800" role="listbox">
@@ -139,29 +184,27 @@ export function Onboarding() {
         <h1 className="text-2xl font-bold">SlashText</h1>
       </div>
 
-      <p className="text-lg font-medium text-neutral-700 dark:text-neutral-200">Type less without giving your writing to another service.</p>
+      <p className="text-lg font-medium text-neutral-700 dark:text-neutral-200">{t('onboardingTagline')}</p>
 
       <section className="mt-6 rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-sm dark:border-neutral-800 dark:bg-neutral-800/50">
-        <h2 className="mb-2 font-bold">100% local &amp; private</h2>
+        <h2 className="mb-2 font-bold">{t('onboardingPrivacyTitle')}</h2>
         <ul className="list-inside list-disc space-y-1 text-neutral-600 dark:text-neutral-300">
-          <li>Every snippet and setting is stored inside your browser only.</li>
-          <li>No account, no servers, no analytics, no tracking — ever.</li>
-          <li>The extension reads a small region around your cursor only to match shortcuts, and never records what you type.</li>
-          <li>Page access is used purely to insert your snippets where you ask.</li>
+          <li>{t('onboardingPrivacySnippetStorage')}</li>
+          <li>{t('onboardingPrivacyNoAccount')}</li>
+          <li>{t('onboardingPrivacyCursor')}</li>
+          <li>{t('onboardingPrivacyAccess')}</li>
         </ul>
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-neutral-400">Try the slash launcher</h2>
-        <p className="mb-3 text-sm text-neutral-600 dark:text-neutral-300">
-          Click into the box, type <kbd className="rounded border px-1">/</kbd>, then use the arrow keys and <kbd className="rounded border px-1">Enter</kbd>.
-        </p>
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-neutral-400">{t('onboardingTryTitle')}</h2>
+        <p className="mb-3 text-sm text-neutral-600 dark:text-neutral-300">{t('onboardingTryInstruction')}</p>
         <DemoField />
       </section>
 
       <section className="mt-8">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-neutral-400">Start with a few snippets</h2>
-        <p className="mb-3 text-sm text-neutral-600 dark:text-neutral-300">These ship inside the extension and are only saved after you choose to install them.</p>
+        <h2 className="mb-2 text-sm font-bold uppercase tracking-wide text-neutral-400">{t('onboardingStarterTitle')}</h2>
+        <p className="mb-3 text-sm text-neutral-600 dark:text-neutral-300">{t('onboardingStarterDescription')}</p>
         <div className="space-y-2">
           {starters.map((s) => (
             <label key={s.id} className="flex items-center gap-3 rounded-lg border border-neutral-200 p-3 dark:border-neutral-800">
@@ -180,25 +223,29 @@ export function Onboarding() {
             disabled={installed || selectedIds.size === 0}
             className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 disabled:opacity-50"
           >
-            {installed ? '✓ Installed' : `Install ${selectedIds.size} snippet${selectedIds.size === 1 ? '' : 's'}`}
+            {installed
+              ? t('onboardingInstalled')
+              : selectedIds.size === 1
+                ? t('onboardingInstallOne')
+                : t('onboardingInstallMany', selectedIds.size)}
           </button>
           <button onClick={openPanel} className="rounded-lg bg-neutral-100 px-4 py-2 text-sm font-semibold hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700">
-            Open SlashText
+            {t('onboardingOpenSlashText')}
           </button>
         </div>
       </section>
 
       <section className="mt-8 rounded-xl border border-neutral-200 p-4 text-sm dark:border-neutral-800">
-        <h2 className="mb-2 font-bold">Good to know</h2>
+        <h2 className="mb-2 font-bold">{t('onboardingGoodToKnowTitle')}</h2>
         <ul className="list-inside list-disc space-y-1 text-neutral-600 dark:text-neutral-300">
-          <li>SlashText works on normal web pages. Browser pages like <code>chrome://</code>, the Chrome Web Store, and other extensions’ pages are off-limits to all extensions.</li>
-          <li>It never activates in password, payment, or one-time-code fields.</li>
-          <li>Already have snippets elsewhere? Open <strong>SlashText → Backup &amp; data</strong> to import JSON or CSV.</li>
+          <li>{t('onboardingGoodPages')}</li>
+          <li>{t('onboardingGoodSensitive')}</li>
+          <li>{t('onboardingGoodImport')}</li>
         </ul>
       </section>
 
       <footer className="mt-10 text-center text-xs text-neutral-400">
-        Open source · MIT licensed · Works fully offline
+        {t('onboardingFooter')}
       </footer>
     </div>
   );

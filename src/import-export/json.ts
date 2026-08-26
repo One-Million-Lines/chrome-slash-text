@@ -9,6 +9,7 @@ import type { BackupBundle, Folder, Settings, Snippet, Tag } from '../domain/mod
 import { sanitizeHtml, htmlToPlainText } from '../utils/sanitize';
 import { newId, nowIso } from '../domain/ids';
 import { APP_VERSION } from '../version';
+import { t } from '../utils/i18n';
 import type { ImportStrategy } from '../messaging/messages';
 
 export const MAX_JSON_IMPORT_BYTES = 10 * 1024 * 1024;
@@ -43,18 +44,18 @@ export type ParseResult =
 
 export function parseBackup(text: string): ParseResult {
   if (text.length > MAX_JSON_IMPORT_BYTES) {
-    return { ok: false, error: 'Backup file is too large (limit 10 MB).' };
+    return { ok: false, error: t('backupFileTooLarge') };
   }
   let json: unknown;
   try {
     json = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'File is not valid JSON.' };
+    return { ok: false, error: t('backupInvalidJson') };
   }
   const parsed = backupBundleSchema.safeParse(json);
   if (!parsed.success) {
     const count = parsed.error.issues.length;
-    return { ok: false, error: `Backup is invalid (${count} problem${count === 1 ? '' : 's'}).` };
+    return { ok: false, error: t('backupInvalid', [count, count === 1 ? '' : t('backupInvalidPlural')]) };
   }
   return { ok: true, bundle: parsed.data as BackupBundle };
 }
@@ -129,7 +130,7 @@ export function prepareImport(
     snippets.push({
       ...snippet,
       id: newId(),
-      name: `${snippet.name} (copy)`,
+      name: `${snippet.name} (${t('snippetCopySuffix')})`,
       shortcut: undefined, // avoid shortcut collisions on the copy
       updatedAt: nowIso(),
     });

@@ -5,6 +5,7 @@
  * storage writes, imported files, and incoming messages all pass through them.
  */
 import { z } from 'zod';
+import { t } from '../utils/i18n';
 
 export const CURRENT_SCHEMA_VERSION = 1;
 
@@ -19,7 +20,7 @@ const isoDate = z.string().datetime({ offset: true }).or(z.string().datetime());
 /** Field key grammar: lowercase start, then lowercase/digit/underscore, max 40. */
 export const fieldKeySchema = z
   .string()
-  .regex(/^[a-z][a-z0-9_]{0,39}$/, 'Field key must match [a-z][a-z0-9_]{0,39}');
+  .regex(/^[a-z][a-z0-9_]{0,39}$/, t('schemaFieldKey'));
 
 export const inputFillFieldSchema = z.object({
   kind: z.literal('input'),
@@ -61,8 +62,8 @@ export const shortcutSchema = z
   .string()
   .min(1)
   .max(MAX_SHORTCUT_LENGTH)
-  .refine((s) => !/\s/.test(s), 'Shortcut cannot contain whitespace')
-  .refine((s) => s !== '/', 'Shortcut cannot be "/"');
+  .refine((s) => !/\s/.test(s), t('schemaShortcutWhitespace'))
+  .refine((s) => s !== '/', t('schemaShortcutSlash'));
 
 /** A domain pattern: exact host or "*.example.com". No scheme/path/regex. */
 export const domainPatternSchema = z
@@ -77,7 +78,7 @@ export const domainPatternSchema = z
     if (host === '*') return false;
     // Basic label validation: labels of letters/digits/hyphen, dot-separated.
     return /^([a-z0-9](-*[a-z0-9])*)(\.[a-z0-9](-*[a-z0-9])*)+$/i.test(host);
-  }, 'Invalid domain pattern');
+  }, t('schemaInvalidDomain'));
 
 export const snippetScopeSchema = z.object({
   kind: z.enum(['global', 'domains']),
@@ -110,7 +111,7 @@ export const snippetSchema = z
   })
   .refine(
     (s) => s.plainText.trim().length > 0 || (s.sanitizedHtml ?? '').trim().length > 0 || s.fields.length > 0,
-    { message: 'Snippet requires content or at least one field', path: ['plainText'] },
+    { message: t('schemaSnippetRequiresContent'), path: ['plainText'] },
   );
 
 export const folderSchema = z.object({

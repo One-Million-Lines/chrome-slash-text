@@ -1,10 +1,11 @@
 import { useEffect } from 'react';
+import { t } from '@/src/utils/i18n';
 import { Button } from './ui';
 
 export function ConfirmDialog({
   title,
   message,
-  confirmLabel = 'Confirm',
+  confirmLabel = t('commonConfirm'),
   danger = false,
   onConfirm,
   onCancel,
@@ -39,7 +40,7 @@ export function ConfirmDialog({
         <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-300">{message}</p>
         <div className="mt-5 flex justify-end gap-2">
           <Button variant="secondary" onClick={onCancel}>
-            Cancel
+            {t('commonCancel')}
           </Button>
           <Button autoFocus variant={danger ? 'danger' : 'primary'} onClick={onConfirm}>
             {confirmLabel}

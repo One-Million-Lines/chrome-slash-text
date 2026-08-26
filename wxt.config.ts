@@ -10,14 +10,14 @@ export default defineConfig({
     plugins: [tailwindcss()],
   }),
   manifest: {
-    name: 'SlashText – Text Expander & Snippets',
-    short_name: 'SlashText',
-    description:
-      'Save reusable text snippets and insert them anywhere with a keyboard-first slash launcher. Local-only, private, offline.',
+    name: '__MSG_extName__',
+    short_name: '__MSG_extShortName__',
+    description: '__MSG_extDesc__',
+    default_locale: 'en',
     minimum_chrome_version: '120',
     permissions: ['storage', 'sidePanel', 'contextMenus', 'activeTab'],
     action: {
-      default_title: 'Open SlashText',
+      default_title: '__MSG_actionTitle__',
     },
     side_panel: {
       default_path: 'sidepanel.html',
@@ -28,7 +28,7 @@ export default defineConfig({
           default: 'Ctrl+Shift+Period',
           mac: 'Command+Shift+Period',
         },
-        description: 'Open snippet search',
+        description: '__MSG_cmdOpenSnippetSearch__',
       },
       _execute_action: {
         suggested_key: {

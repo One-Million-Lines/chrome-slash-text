@@ -34,6 +34,7 @@ import {
 import { insertResolved } from '../insertion';
 import { Launcher } from '../launcher/launcher';
 import { openFillForm } from '../launcher/fill-form';
+import { t } from '../utils/i18n';
 
 const KEY_META = 'meta';
 
@@ -355,10 +356,10 @@ export class ContentController {
       });
 
       if (result.fellBackToPlain && entry.format === 'rich') {
-        this.notify('This editor blocked formatted insertion. Plain text was inserted instead.');
+        this.notify(t('notifyFormattedBlocked'));
       }
     } catch (err) {
-      this.notify('The snippet could not be inserted. Your shortcut text was left unchanged.');
+      this.notify(t('notifyInsertionFailed'));
       console.error('[SlashText] insertion failed', err);
     } finally {
       this.busy = false;

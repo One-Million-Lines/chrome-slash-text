@@ -1,0 +1,1007 @@
+{
+  "extName": {
+    "message": "SlashText – Extension de texte et extraits"
+  },
+  "extShortName": {
+    "message": "SlashText"
+  },
+  "extDesc": {
+    "message": "Enregistrez des extraits réutilisables et insérez-les partout avec un lanceur à barre oblique. Local, privé, hors ligne."
+  },
+  "actionTitle": {
+    "message": "Ouvrir SlashText"
+  },
+  "cmdOpenSnippetSearch": {
+    "message": "Ouvrir la recherche d’extraits"
+  },
+  "contextMenuSaveSelection": {
+    "message": "Enregistrer le texte sélectionné comme extrait"
+  },
+  "contextMenuOpenSearch": {
+    "message": "Ouvrir la recherche d’extraits"
+  },
+  "commonBack": {
+    "message": "Retour"
+  },
+  "commonBackToList": {
+    "message": "Retour à la liste"
+  },
+  "commonCancel": {
+    "message": "Annuler"
+  },
+  "commonClose": {
+    "message": "Fermer"
+  },
+  "commonConfirm": {
+    "message": "Confirmer"
+  },
+  "commonDelete": {
+    "message": "Supprimer"
+  },
+  "commonDiscard": {
+    "message": "Ignorer"
+  },
+  "commonDone": {
+    "message": "Terminé"
+  },
+  "commonDuplicate": {
+    "message": "Dupliquer"
+  },
+  "commonRemove": {
+    "message": "Retirer"
+  },
+  "commonSave": {
+    "message": "Enregistrer"
+  },
+  "commonInsert": {
+    "message": "Insérer"
+  },
+  "commonEnabled": {
+    "message": "Activé"
+  },
+  "commonFavorite": {
+    "message": "Favori"
+  },
+  "commonUnfavorite": {
+    "message": "Retirer des favoris"
+  },
+  "commonRich": {
+    "message": "riche"
+  },
+  "commonUntitled": {
+    "message": "Sans titre"
+  },
+  "commonAllSites": {
+    "message": "Tous les sites"
+  },
+  "commonNone": {
+    "message": "Aucun."
+  },
+  "commonLoading": {
+    "message": "Chargement…"
+  },
+  "commonColumn": {
+    "message": "Colonne $1"
+  },
+  "commonOption1": {
+    "message": "Choix 1"
+  },
+  "commonField": {
+    "message": "Champ $1"
+  },
+  "toastSnippetSaved": {
+    "message": "Extrait enregistré."
+  },
+  "toastSnippetDeleted": {
+    "message": "Extrait supprimé."
+  },
+  "toastSnippetDuplicated": {
+    "message": "Extrait dupliqué."
+  },
+  "toastClearedTemporaryPauses": {
+    "message": "Pauses temporaires effacées."
+  },
+  "confirmDeleteSnippetTitle": {
+    "message": "Supprimer l’extrait ?"
+  },
+  "confirmDeleteSnippetMessage": {
+    "message": "Cet extrait sera supprimé définitivement. Cette action est irréversible."
+  },
+  "confirmDiscardChangesTitle": {
+    "message": "Abandonner les modifications ?"
+  },
+  "confirmDiscardChangesMessage": {
+    "message": "Vous avez des modifications non enregistrées. Quitter sans enregistrer ?"
+  },
+  "onboardingDemoEmailGreeting": {
+    "message": "Salutation d’e-mail"
+  },
+  "onboardingDemoEmailPreview": {
+    "message": "Bonjour, merci de nous avoir contactés."
+  },
+  "onboardingDemoSignature": {
+    "message": "Signature personnalisée"
+  },
+  "onboardingDemoSignaturePreview": {
+    "message": "Cordialement, Alex"
+  },
+  "onboardingDemoCurrentDate": {
+    "message": "Date actuelle"
+  },
+  "onboardingDemoInitialText": {
+    "message": "Tapez une barre oblique pour essayer :  "
+  },
+  "onboardingDemoAria": {
+    "message": "Champ de démonstration interactif"
+  },
+  "onboardingTagline": {
+    "message": "Écrivez moins sans confier vos textes à un autre service."
+  },
+  "onboardingPrivacyTitle": {
+    "message": "100 % local et privé"
+  },
+  "onboardingPrivacySnippetStorage": {
+    "message": "Chaque extrait et paramètre est stocké uniquement dans votre navigateur."
+  },
+  "onboardingPrivacyNoAccount": {
+    "message": "Pas de compte, pas de serveurs, pas d’analytique, pas de suivi — jamais."
+  },
+  "onboardingPrivacyCursor": {
+    "message": "L’extension lit seulement une petite zone autour du curseur pour détecter les raccourcis et n’enregistre jamais ce que vous tapez."
+  },
+  "onboardingPrivacyAccess": {
+    "message": "L’accès à la page sert uniquement à insérer vos extraits là où vous le demandez."
+  },
+  "onboardingTryTitle": {
+    "message": "Essayez le lanceur à barre oblique"
+  },
+  "onboardingTryInstruction": {
+    "message": "Cliquez dans la zone, tapez /, puis utilisez les flèches et Entrée."
+  },
+  "onboardingStarterTitle": {
+    "message": "Commencez avec quelques extraits"
+  },
+  "onboardingStarterDescription": {
+    "message": "Ils sont inclus dans l’extension et ne sont enregistrés qu’après votre choix de les installer."
+  },
+  "onboardingInstalled": {
+    "message": "✓ Installé"
+  },
+  "onboardingInstallOne": {
+    "message": "Installer 1 extrait"
+  },
+  "onboardingInstallMany": {
+    "message": "Installer $1 extraits"
+  },
+  "onboardingOpenSlashText": {
+    "message": "Ouvrir SlashText"
+  },
+  "onboardingGoodToKnowTitle": {
+    "message": "Bon à savoir"
+  },
+  "onboardingGoodPages": {
+    "message": "SlashText fonctionne sur les pages web normales. Les pages du navigateur comme chrome://, le Chrome Web Store et les pages d’autres extensions sont inaccessibles à toutes les extensions."
+  },
+  "onboardingGoodSensitive": {
+    "message": "Il ne s’active jamais dans les champs de mot de passe, de paiement ou de code à usage unique."
+  },
+  "onboardingGoodImport": {
+    "message": "Vous avez déjà des extraits ailleurs ? Ouvrez SlashText → Sauvegarde et données pour importer du JSON ou du CSV."
+  },
+  "onboardingFooter": {
+    "message": "Open source · Licence MIT · Fonctionne entièrement hors ligne"
+  },
+  "launcherAriaLabel": {
+    "message": "Lanceur d’extraits"
+  },
+  "launcherNavigate": {
+    "message": "naviguer"
+  },
+  "launcherInsert": {
+    "message": "insérer"
+  },
+  "launcherClose": {
+    "message": "fermer"
+  },
+  "launcherNoSnippetsFound": {
+    "message": "Aucun extrait trouvé"
+  },
+  "launcherBadgeFavorite": {
+    "message": "Favori"
+  },
+  "launcherBadgeRichText": {
+    "message": "Texte enrichi"
+  },
+  "launcherBadgeHasFields": {
+    "message": "Contient des champs à remplir"
+  },
+  "launcherBadgeSiteSpecific": {
+    "message": "Propre au site"
+  },
+  "fillFormAriaLabel": {
+    "message": "Remplir $1"
+  },
+  "fillFormDefaultTitle": {
+    "message": "Compléter l’extrait"
+  },
+  "fillFormSubtitle": {
+    "message": "Remplissez les champs ci-dessous, puis insérez."
+  },
+  "fillFormShortcutHint": {
+    "message": "Entrée pour insérer · Échap pour annuler"
+  },
+  "fillFormRequiredError": {
+    "message": "Ce champ est obligatoire."
+  },
+  "notifyFormattedBlocked": {
+    "message": "Cet éditeur a bloqué l’insertion formatée. Du texte brut a été inséré à la place."
+  },
+  "notifyInsertionFailed": {
+    "message": "L’extrait n’a pas pu être inséré. Le texte du raccourci est resté inchangé."
+  },
+  "librarySiteControls": {
+    "message": "Contrôles du site"
+  },
+  "libraryBackupData": {
+    "message": "Sauvegarde et données"
+  },
+  "librarySettings": {
+    "message": "Paramètres"
+  },
+  "librarySearchPlaceholder": {
+    "message": "Rechercher des extraits…"
+  },
+  "librarySearchAria": {
+    "message": "Rechercher des extraits"
+  },
+  "libraryNew": {
+    "message": "Nouveau"
+  },
+  "libraryStatusAll": {
+    "message": "tous"
+  },
+  "libraryStatusFavorites": {
+    "message": "favoris"
+  },
+  "libraryStatusDisabled": {
+    "message": "désactivés"
+  },
+  "libraryHideFilters": {
+    "message": "Masquer les filtres"
+  },
+  "libraryMoreFilters": {
+    "message": "Plus de filtres"
+  },
+  "libraryAllFolders": {
+    "message": "Tous les dossiers"
+  },
+  "libraryAllTags": {
+    "message": "Toutes les étiquettes"
+  },
+  "libraryAnyScope": {
+    "message": "Tout périmètre"
+  },
+  "libraryGlobalOnly": {
+    "message": "Global uniquement"
+  },
+  "librarySiteSpecific": {
+    "message": "Propre au site"
+  },
+  "libraryAnyFormat": {
+    "message": "Tout format"
+  },
+  "libraryPlain": {
+    "message": "Brut"
+  },
+  "libraryRich": {
+    "message": "Enrichi"
+  },
+  "librarySortName": {
+    "message": "Trier : nom"
+  },
+  "librarySortUpdated": {
+    "message": "Trier : récemment mis à jour"
+  },
+  "librarySortShortcut": {
+    "message": "Trier : raccourci"
+  },
+  "libraryHasFields": {
+    "message": "Contient des champs à remplir"
+  },
+  "libraryNoFilterMatches": {
+    "message": "Aucun extrait ne correspond à vos filtres."
+  },
+  "libraryNoSnippetsYet": {
+    "message": "Aucun extrait pour le moment."
+  },
+  "libraryCreateFirst": {
+    "message": "Créez votre premier extrait"
+  },
+  "fieldsNoFields": {
+    "message": "Aucun champ à remplir. Ajoutez-en un ou référencez un champ dans le contenu avec"
+  },
+  "fieldsTextField": {
+    "message": "Champ de texte"
+  },
+  "fieldsDropdown": {
+    "message": "Menu déroulant"
+  },
+  "fieldsRemoveField": {
+    "message": "Retirer le champ"
+  },
+  "fieldsKey": {
+    "message": "Clé"
+  },
+  "fieldsLabel": {
+    "message": "Libellé"
+  },
+  "fieldsOptions": {
+    "message": "Options (une par ligne)"
+  },
+  "fieldsPlaceholder": {
+    "message": "Texte indicatif"
+  },
+  "fieldsRequired": {
+    "message": "Obligatoire"
+  },
+  "fieldsMultiline": {
+    "message": "Multiligne"
+  },
+  "fieldsDefaultTextLabel": {
+    "message": "Champ $1"
+  },
+  "fieldsDefaultOptionLabel": {
+    "message": "Choix 1"
+  },
+  "richEditorSnippetContent": {
+    "message": "Contenu de l’extrait"
+  },
+  "richEditorFormatting": {
+    "message": "Mise en forme"
+  },
+  "richEditorLinkPrompt": {
+    "message": "URL du lien (http, https ou mailto) :"
+  },
+  "richEditorInvalidLink": {
+    "message": "Seuls les liens http, https et mailto sont autorisés."
+  },
+  "richEditorBold": {
+    "message": "Gras"
+  },
+  "richEditorItalic": {
+    "message": "Italique"
+  },
+  "richEditorUnderline": {
+    "message": "Souligné"
+  },
+  "richEditorStrikethrough": {
+    "message": "Barré"
+  },
+  "richEditorInlineCode": {
+    "message": "Code en ligne"
+  },
+  "richEditorBulletList": {
+    "message": "Liste à puces"
+  },
+  "richEditorBulletListButton": {
+    "message": "• Liste"
+  },
+  "richEditorNumberedList": {
+    "message": "Liste numérotée"
+  },
+  "richEditorNumberedListButton": {
+    "message": "1. Liste"
+  },
+  "richEditorCodeBlock": {
+    "message": "Bloc de code"
+  },
+  "richEditorCodeBlockButton": {
+    "message": "Code source"
+  },
+  "richEditorLink": {
+    "message": "Lien"
+  },
+  "settingsTitle": {
+    "message": "Paramètres"
+  },
+  "settingsGeneral": {
+    "message": "Général"
+  },
+  "settingsEnableEverywhere": {
+    "message": "Activer SlashText partout"
+  },
+  "settingsEnableGlobally": {
+    "message": "Activer globalement"
+  },
+  "settingsLauncherCharacter": {
+    "message": "Caractère du lanceur"
+  },
+  "settingsLauncherCharacterHint": {
+    "message": "La touche qui ouvre le lanceur. La valeur par défaut est /."
+  },
+  "settingsOpenEmpty": {
+    "message": "Ouvrir le lanceur avec une recherche vide"
+  },
+  "settingsOpenEmptyToggle": {
+    "message": "Ouvrir avec une recherche vide"
+  },
+  "settingsChooseTab": {
+    "message": "Choisir le résultat avec Tab"
+  },
+  "settingsSelectTab": {
+    "message": "Sélectionner avec Tab"
+  },
+  "settingsTheme": {
+    "message": "Thème"
+  },
+  "settingsThemeSystem": {
+    "message": "Système"
+  },
+  "settingsThemeLight": {
+    "message": "Clair"
+  },
+  "settingsThemeDark": {
+    "message": "Sombre"
+  },
+  "settingsDensity": {
+    "message": "Densité"
+  },
+  "settingsDensityComfortable": {
+    "message": "Confortable"
+  },
+  "settingsDensityCompact": {
+    "message": "Compacte"
+  },
+  "settingsLocale": {
+    "message": "Paramètres régionaux"
+  },
+  "settingsLocaleHint": {
+    "message": "Vide = valeur par défaut du navigateur"
+  },
+  "settingsTimezone": {
+    "message": "Fuseau horaire"
+  },
+  "settingsTimezoneHint": {
+    "message": "Vide = système"
+  },
+  "settingsDirectExpansion": {
+    "message": "Expansion directe"
+  },
+  "settingsDefaultExpansion": {
+    "message": "Mode d’expansion par défaut des nouveaux extraits"
+  },
+  "settingsExpansionLauncher": {
+    "message": "Lanceur uniquement"
+  },
+  "settingsExpansionLauncherTyped": {
+    "message": "Lanceur uniquement (tapez /)"
+  },
+  "settingsExpansionDelimiter": {
+    "message": "Délimiteur"
+  },
+  "settingsExpansionDelimiterTyped": {
+    "message": "Délimiteur (raccourci + espace)"
+  },
+  "settingsExpansionImmediate": {
+    "message": "Immédiat"
+  },
+  "settingsExpansionImmediateAdvanced": {
+    "message": "Immédiat (avancé)"
+  },
+  "settingsDelimiters": {
+    "message": "Délimiteurs"
+  },
+  "settingsDelimiterSpace": {
+    "message": "Espace"
+  },
+  "settingsDelimiterEnter": {
+    "message": "Entrée"
+  },
+  "settingsDelimiterTab": {
+    "message": "Tabulation"
+  },
+  "settingsDelimiterPeriod": {
+    "message": "Point ."
+  },
+  "settingsDelimiterComma": {
+    "message": "Virgule ,"
+  },
+  "settingsDelimiterSemicolon": {
+    "message": "Point-virgule ;"
+  },
+  "settingsDelimiterColon": {
+    "message": "Deux-points :"
+  },
+  "settingsDelimiterExclamation": {
+    "message": "Point d’exclamation !"
+  },
+  "settingsDelimiterQuestion": {
+    "message": "Interrogation ?"
+  },
+  "settingsPreserveDelimiter": {
+    "message": "Conserver le délimiteur après l’expansion"
+  },
+  "settingsPreserveDelimiterToggle": {
+    "message": "Conserver le délimiteur"
+  },
+  "settingsPreserveTab": {
+    "message": "Conserver Tab après l’expansion"
+  },
+  "settingsPreserveTabToggle": {
+    "message": "Conserver Tab"
+  },
+  "settingsCaseSensitiveNew": {
+    "message": "Les nouveaux extraits respectent la casse"
+  },
+  "settingsCaseSensitiveDefault": {
+    "message": "Respect de la casse par défaut"
+  },
+  "settingsPrivacySites": {
+    "message": "Confidentialité et sites"
+  },
+  "settingsDisableTelephone": {
+    "message": "Désactiver dans les champs téléphone"
+  },
+  "settingsDisableEmailAddress": {
+    "message": "Désactiver dans les champs d’adresse e-mail"
+  },
+  "settingsDisableEmailFields": {
+    "message": "Désactiver dans les champs e-mail"
+  },
+  "settingsDisableNumeric": {
+    "message": "Désactiver dans les champs numériques"
+  },
+  "settingsDisabledSites": {
+    "message": "Sites désactivés de façon permanente"
+  },
+  "settingsDisabledSitesEmpty": {
+    "message": "Aucun. Utilisez « Contrôles du site » pour désactiver le site actuel."
+  },
+  "settingsReenableHost": {
+    "message": "Réactiver $1"
+  },
+  "settingsClearPauses": {
+    "message": "Effacer toutes les pauses temporaires"
+  },
+  "settingsAbout": {
+    "message": "À propos"
+  },
+  "settingsAboutDescription": {
+    "message": "SlashText est gratuit et open source. Consultez le code, signalez des problèmes ou contribuez sur GitHub."
+  },
+  "settingsFeedback": {
+    "message": "Avis"
+  },
+  "settingsProjectPrefix": {
+    "message": "Fait partie du projet"
+  },
+  "settingsProjectSuffix": {
+    "message": "Essayez tous nos outils : ils sont gratuits et open source."
+  },
+  "settingsLocalFooter": {
+    "message": "SlashText stocke tout localement. Pas de compte, pas de serveurs, pas de suivi."
+  },
+  "feedbackTitle": {
+    "message": "Envoyer un avis"
+  },
+  "feedbackSubtitle": {
+    "message": "Aidez à améliorer SlashText"
+  },
+  "feedbackSuccess": {
+    "message": "Merci — votre avis a été envoyé."
+  },
+  "feedbackType": {
+    "message": "Type d’avis"
+  },
+  "feedbackBug": {
+    "message": "Rapport de bug"
+  },
+  "feedbackSuggestion": {
+    "message": "Idée"
+  },
+  "feedbackPraise": {
+    "message": "Compliment"
+  },
+  "feedbackOther": {
+    "message": "Autre"
+  },
+  "feedbackDescription": {
+    "message": "Descriptif"
+  },
+  "feedbackPlaceholder": {
+    "message": "Décrivez votre avis…"
+  },
+  "feedbackHoneypot": {
+    "message": "Laissez ce champ vide"
+  },
+  "feedbackRequired": {
+    "message": "Veuillez décrire votre avis."
+  },
+  "feedbackRequestFailed": {
+    "message": "La requête a échoué"
+  },
+  "feedbackSendFailed": {
+    "message": "Impossible d’envoyer l’avis. Veuillez réessayer."
+  },
+  "feedbackSending": {
+    "message": "Envoi…"
+  },
+  "feedbackSend": {
+    "message": "Envoyer l’avis"
+  },
+  "siteTitle": {
+    "message": "Contrôles du site"
+  },
+  "siteOpenWebsite": {
+    "message": "Ouvrez un onglet de site web pour contrôler SlashText sur ce site. Les pages du navigateur comme chrome:// ne sont pas prises en charge."
+  },
+  "siteCurrentSite": {
+    "message": "Site actuel"
+  },
+  "sitePauseSession": {
+    "message": "Mettre en pause pour cette session"
+  },
+  "sitePauseDescription": {
+    "message": "Temporaire. S’efface à la fermeture du navigateur."
+  },
+  "sitePauseToggle": {
+    "message": "Mettre en pause pour la session"
+  },
+  "siteDisablePermanent": {
+    "message": "Désactiver définitivement ici"
+  },
+  "siteDisableDescription": {
+    "message": "Remplace tous les extraits sur $1."
+  },
+  "siteDisableToggle": {
+    "message": "Désactiver sur ce site"
+  },
+  "toastPausedSession": {
+    "message": "Mis en pause pour cette session."
+  },
+  "toastResumed": {
+    "message": "Repris."
+  },
+  "toastDisabledSite": {
+    "message": "Désactivé sur ce site."
+  },
+  "toastEnabledSite": {
+    "message": "Activé sur ce site."
+  },
+  "dataTitle": {
+    "message": "Sauvegarde et données"
+  },
+  "dataStorage": {
+    "message": "Stockage"
+  },
+  "dataKbUsed": {
+    "message": "$1 Ko utilisés ($2 %)"
+  },
+  "dataNearlyFull": {
+    "message": " — presque plein. Exportez une sauvegarde ou supprimez de grands extraits."
+  },
+  "dataJsonBackup": {
+    "message": "Sauvegarde JSON"
+  },
+  "dataExportJson": {
+    "message": "Exporter JSON"
+  },
+  "dataImportJson": {
+    "message": "Importer JSON"
+  },
+  "dataPreviewCounts": {
+    "message": "$1 extraits, $2 dossiers, $3 étiquettes."
+  },
+  "dataConflictCount": {
+    "message": "$1 conflit(s)."
+  },
+  "dataOnConflict": {
+    "message": "En cas de conflit :"
+  },
+  "dataKeepExisting": {
+    "message": "Conserver l’existant"
+  },
+  "dataReplaceExisting": {
+    "message": "Remplacer l’existant"
+  },
+  "dataImportAsCopy": {
+    "message": "Importer comme copie"
+  },
+  "dataAlsoImportSettings": {
+    "message": "Importer aussi les paramètres"
+  },
+  "dataApplyImport": {
+    "message": "Appliquer l’importation"
+  },
+  "dataCsvTitle": {
+    "message": "CSV (migration depuis d’autres outils)"
+  },
+  "dataExportCsv": {
+    "message": "Exporter le CSV"
+  },
+  "dataImportCsv": {
+    "message": "Importer le CSV"
+  },
+  "dataColumns": {
+    "message": "Colonnes : $1"
+  },
+  "dataFirstRowHeader": {
+    "message": "La première ligne est un en-tête"
+  },
+  "dataColumnName": {
+    "message": "nom"
+  },
+  "dataColumnShortcut": {
+    "message": "raccourci"
+  },
+  "dataColumnContent": {
+    "message": "contenu"
+  },
+  "dataColumnFolder": {
+    "message": "dossier"
+  },
+  "dataColumnTags": {
+    "message": "étiquettes"
+  },
+  "dataColumnDomains": {
+    "message": "domaines"
+  },
+  "dataPreviewRows": {
+    "message": "Aperçu : $1 ligne(s) à importer."
+  },
+  "dataImportRows": {
+    "message": "Importer les lignes"
+  },
+  "dataDangerZone": {
+    "message": "Zone dangereuse"
+  },
+  "dataResetInstruction": {
+    "message": "Tapez RESET pour effacer tous les extraits, dossiers, étiquettes et paramètres. Cette action est irréversible et ne crée aucune sauvegarde distante."
+  },
+  "dataResetPlaceholder": {
+    "message": "RESET"
+  },
+  "dataResetAria": {
+    "message": "Tapez RESET pour confirmer"
+  },
+  "dataResetAll": {
+    "message": "Réinitialiser toutes les données"
+  },
+  "toastBackupExported": {
+    "message": "Sauvegarde exportée."
+  },
+  "toastImportedSnippets": {
+    "message": "$1 extrait(s) importé(s)."
+  },
+  "toastCsvExported": {
+    "message": "CSV exporté."
+  },
+  "toastCsvTooLarge": {
+    "message": "Le fichier CSV est trop volumineux (limite 5 Mo)."
+  },
+  "toastNoCsvRows": {
+    "message": "Aucune ligne trouvée dans le CSV."
+  },
+  "toastImportedCsv": {
+    "message": "$1 extrait(s) importé(s)$2."
+  },
+  "toastSkippedCsv": {
+    "message": ", $1 ignoré(s)"
+  },
+  "toastAllDataReset": {
+    "message": "Toutes les données ont été réinitialisées."
+  },
+  "backupFileTooLarge": {
+    "message": "Le fichier de sauvegarde est trop volumineux (limite 10 Mo)."
+  },
+  "backupInvalidJson": {
+    "message": "Le fichier n’est pas un JSON valide."
+  },
+  "backupInvalid": {
+    "message": "La sauvegarde est invalide ($1 problème$2)."
+  },
+  "backupInvalidPlural": {
+    "message": "s détectés"
+  },
+  "snippetNew": {
+    "message": "Nouvel extrait"
+  },
+  "snippetEdit": {
+    "message": "Modifier l’extrait"
+  },
+  "snippetName": {
+    "message": "Nom"
+  },
+  "snippetNamePlaceholder": {
+    "message": "Salutation d’e-mail"
+  },
+  "snippetShortcut": {
+    "message": "Raccourci"
+  },
+  "snippetShortcutHint": {
+    "message": "Facultatif. Sans espaces."
+  },
+  "snippetShortcutPlaceholder": {
+    "message": ";sign"
+  },
+  "snippetShortcutConflict": {
+    "message": "Ce raccourci entre en conflit avec un autre extrait activé sur des sites qui se chevauchent."
+  },
+  "snippetExpansion": {
+    "message": "Développement"
+  },
+  "snippetCaseSensitive": {
+    "message": "Respecter la casse"
+  },
+  "snippetContent": {
+    "message": "Contenu"
+  },
+  "snippetContentPlaceholder": {
+    "message": "Bonjour {{input:first_name}}, merci de nous avoir contactés.{{cursor}}"
+  },
+  "snippetFillFields": {
+    "message": "Champs à remplir"
+  },
+  "snippetFolder": {
+    "message": "Dossier"
+  },
+  "snippetNewFolderPrompt": {
+    "message": "Nom du nouveau dossier :"
+  },
+  "snippetUnfiled": {
+    "message": "Non classé"
+  },
+  "snippetNewFolder": {
+    "message": "+ Nouveau dossier…"
+  },
+  "snippetScope": {
+    "message": "Périmètre"
+  },
+  "snippetSpecificSites": {
+    "message": "Sites spécifiques"
+  },
+  "snippetSites": {
+    "message": "Sites web"
+  },
+  "snippetRemoveHost": {
+    "message": "Retirer $1"
+  },
+  "snippetNoSites": {
+    "message": "Aucun site ajouté pour le moment."
+  },
+  "snippetDomainPlaceholder": {
+    "message": "example.com ou *.example.com — appuyez sur Entrée"
+  },
+  "snippetTags": {
+    "message": "Étiquettes"
+  },
+  "snippetNewTagPrompt": {
+    "message": "Nom de la nouvelle étiquette :"
+  },
+  "snippetTagButton": {
+    "message": "+ Étiquette"
+  },
+  "snippetOneCursorAllowed": {
+    "message": "Un seul jeton {{cursor}} est autorisé."
+  },
+  "tokenMenuInsert": {
+    "message": "Insérer un jeton"
+  },
+  "tokenGroupDynamic": {
+    "message": "Dynamique"
+  },
+  "tokenCursorPosition": {
+    "message": "Position du curseur"
+  },
+  "tokenSelectedText": {
+    "message": "Texte sélectionné"
+  },
+  "tokenGroupDateTime": {
+    "message": "Date et heure"
+  },
+  "tokenDateYmd": {
+    "message": "Jour (YYYY-MM-DD)"
+  },
+  "tokenTimeHm": {
+    "message": "Heure (HH:mm)"
+  },
+  "tokenDateTime": {
+    "message": "Date et heure"
+  },
+  "tokenGroupPage": {
+    "message": "Page web"
+  },
+  "tokenPageTitle": {
+    "message": "Titre de la page"
+  },
+  "tokenPageUrl": {
+    "message": "URL de la page"
+  },
+  "tokenGroupFillIn": {
+    "message": "Remplissage"
+  },
+  "tokenTextField": {
+    "message": "Champ de texte"
+  },
+  "tokenDropdownField": {
+    "message": "Champ déroulant"
+  },
+  "tokenGroupNested": {
+    "message": "Imbriqué"
+  },
+  "tokenInsertSnippetShortcut": {
+    "message": "Insérer un extrait par raccourci"
+  },
+  "starterEmailGreetingName": {
+    "message": "Salutation d’e-mail"
+  },
+  "starterEmailGreetingText": {
+    "message": "Bonjour {{input:first_name}},\n\nMerci de nous avoir contactés. {{cursor}}"
+  },
+  "starterSignatureName": {
+    "message": "Signature d’e-mail"
+  },
+  "starterSignatureText": {
+    "message": "Cordialement,\n{{input:your_name}}\n{{input:title}}"
+  },
+  "starterSupportAckName": {
+    "message": "Accusé de réception support"
+  },
+  "starterSupportAckText": {
+    "message": "Merci de nous avoir contactés ! Nous avons reçu votre demande et vous répondrons sous un jour ouvré.{{cursor}}"
+  },
+  "starterMeetingLinkName": {
+    "message": "Lien de réunion"
+  },
+  "starterMeetingLinkText": {
+    "message": "Vous pouvez réserver un créneau qui vous convient ici : {{input:calendar_link}}"
+  },
+  "starterCurrentDateName": {
+    "message": "Date actuelle"
+  },
+  "starterFirstNameLabel": {
+    "message": "Prénom"
+  },
+  "starterYourNameLabel": {
+    "message": "Votre nom"
+  },
+  "starterTitleLabel": {
+    "message": "Titre"
+  },
+  "starterCalendarLinkLabel": {
+    "message": "Lien du calendrier"
+  },
+  "schemaFieldKey": {
+    "message": "La clé du champ doit correspondre à [a-z][a-z0-9_]{0,39}"
+  },
+  "schemaShortcutWhitespace": {
+    "message": "Le raccourci ne peut pas contenir d’espace"
+  },
+  "schemaShortcutSlash": {
+    "message": "Le raccourci ne peut pas être « / »"
+  },
+  "schemaInvalidDomain": {
+    "message": "Motif de domaine invalide"
+  },
+  "schemaSnippetRequiresContent": {
+    "message": "L’extrait nécessite du contenu ou au moins un champ"
+  },
+  "tokenNestedExceed": {
+    "message": "Les extraits imbriqués dépassent $1 niveaux"
+  },
+  "tokenMissingNested": {
+    "message": "Extrait imbriqué manquant : $1"
+  },
+  "tokenCircularNested": {
+    "message": "Référence circulaire d’extrait imbriqué : $1"
+  },
+  "snippetCopySuffix": {
+    "message": "copie"
+  },
+  "onboardingPageTitle": {
+    "message": "Bienvenue dans SlashText"
+  },
+  "csvImportedSnippetName": {
+    "message": "Extrait importé"
+  }
+}
