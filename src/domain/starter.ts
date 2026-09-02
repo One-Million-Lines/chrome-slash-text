@@ -22,6 +22,10 @@ function labelize(key: string): string {
     your_name: t('starterYourNameLabel'),
     title: t('starterTitleLabel'),
     calendar_link: t('starterCalendarLinkLabel'),
+    full_name: t('starterFullNameLabel'),
+    street: t('starterStreetLabel'),
+    city: t('starterCityLabel'),
+    country: t('starterCountryLabel'),
   };
   if (localized[key]) return localized[key];
   return key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
@@ -76,6 +80,8 @@ function localizeStarterDef(def: StarterDef): StarterDef {
     ';ack': { name: 'starterSupportAckName', plainText: 'starterSupportAckText' },
     ';meet': { name: 'starterMeetingLinkName', plainText: 'starterMeetingLinkText' },
     ';date': { name: 'starterCurrentDateName' },
+    ';name': { name: 'starterMyNameName' },
+    ';addr': { name: 'starterMyAddressName', plainText: 'starterMyAddressText' },
   };
   const key = def.shortcut ? keys[def.shortcut] : undefined;
   if (!key) return def;

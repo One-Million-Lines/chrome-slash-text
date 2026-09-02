@@ -41,6 +41,9 @@ export class Launcher {
 
   private ensureMounted(): void {
     if (this.host) return;
+    // Remove any stale launcher left by a previous controller instance (e.g.
+    // after an extension hot-reload or when the script is injected again).
+    document.getElementById(CONTAINER_ID)?.remove();
     const host = document.createElement('div');
     host.id = CONTAINER_ID;
     host.style.cssText = 'all: initial; position: static;';

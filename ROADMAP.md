@@ -108,3 +108,7 @@ From the spec's "possible later additions" plus additional ideas:
 
 Have an idea that keeps SlashText local and private? Open an issue. Anything that
 requires a server, telemetry, or account is explicitly out of scope.
+
+
+### USER Feedback
+Another thing that could be useful later is dynamic values like date/time, and maybe a right-click option to save selected text as a new snippet.

@@ -2,6 +2,27 @@
   "version": 1,
   "snippets": [
     {
+      "name": "Today's date",
+      "shortcut": ";date",
+      "format": "plain",
+      "plainText": "{{date:YYYY-MM-DD}}",
+      "expansionMode": "launcher_only"
+    },
+    {
+      "name": "My name",
+      "shortcut": ";name",
+      "format": "plain",
+      "plainText": "{{input:full_name}}",
+      "expansionMode": "launcher_only"
+    },
+    {
+      "name": "My address",
+      "shortcut": ";addr",
+      "format": "plain",
+      "plainText": "{{input:street}}, {{input:city}}, {{input:country}}",
+      "expansionMode": "launcher_only"
+    },
+    {
       "name": "Email greeting",
       "shortcut": ";hi",
       "format": "plain",
@@ -9,32 +30,12 @@
       "expansionMode": "launcher_only"
     },
     {
-      "name": "Signature",
+      "name": "Email signature",
       "shortcut": ";sig",
       "format": "plain",
       "plainText": "Best regards,\n{{input:your_name}}\n{{input:title}}",
       "expansionMode": "launcher_only"
-    },
-    {
-      "name": "Support acknowledgement",
-      "shortcut": ";ack",
-      "format": "plain",
-      "plainText": "Thanks for contacting us! We've received your request and will get back to you within one business day.{{cursor}}",
-      "expansionMode": "launcher_only"
-    },
-    {
-      "name": "Meeting link",
-      "shortcut": ";meet",
-      "format": "plain",
-      "plainText": "You can book a time that works for you here: {{input:calendar_link}}",
-      "expansionMode": "launcher_only"
-    },
-    {
-      "name": "Current date",
-      "shortcut": ";date",
-      "format": "plain",
-      "plainText": "{{date:YYYY-MM-DD}}",
-      "expansionMode": "launcher_only"
     }
   ]
 }
+

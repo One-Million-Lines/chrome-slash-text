@@ -1252,7 +1252,7 @@
     "description": "starterEmailGreetingText"
   },
   "starterSignatureName": {
-    "message": "Signature",
+    "message": "Email signature",
     "description": "starterSignatureName"
   },
   "starterSignatureText": {
@@ -1338,5 +1338,33 @@
   "csvImportedSnippetName": {
     "message": "Imported snippet",
     "description": "csvImportedSnippetName"
+  },
+  "starterMyNameName": {
+    "message": "My name",
+    "description": "starterMyNameName"
+  },
+  "starterMyAddressName": {
+    "message": "My address",
+    "description": "starterMyAddressName"
+  },
+  "starterMyAddressText": {
+    "message": "{{input:street}}, {{input:city}}, {{input:country}}",
+    "description": "starterMyAddressText"
+  },
+  "starterFullNameLabel": {
+    "message": "Full Name",
+    "description": "starterFullNameLabel"
+  },
+  "starterStreetLabel": {
+    "message": "Street",
+    "description": "starterStreetLabel"
+  },
+  "starterCityLabel": {
+    "message": "City",
+    "description": "starterCityLabel"
+  },
+  "starterCountryLabel": {
+    "message": "Country",
+    "description": "starterCountryLabel"
   }
 }

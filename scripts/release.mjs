@@ -98,30 +98,9 @@ async function main() {
     console.log(`Bumped version: ${current} → ${target}`);
   }
 
-  // 4. Build + zip via WXT
-  console.log('Building…');
-  await run('pnpm', ['build'], { cwd: root });
-  console.log('Zipping…');
-  await run('pnpm', ['zip'], { cwd: root });
-
-  // 5. Copy the zip into release/ for convenient archiving
-  const { cp, mkdir } = await import('node:fs/promises');
-  const { existsSync } = await import('node:fs');
-  const { glob } = await import('node:fs/promises');
-
-  const releaseDir = resolve(root, 'release');
-  await mkdir(releaseDir, { recursive: true });
-
-  const distDir = resolve(root, 'dist');
-  // WXT names the zip like "slashtext-{version}-chrome.zip"
-  const pattern = `slashtext-${target}-chrome.zip`;
-  const zipSrc = resolve(distDir, pattern);
-
-  if (existsSync(zipSrc)) {
-    const dest = resolve(releaseDir, pattern);
-    await cp(zipSrc, dest);
-    console.log(`Release archive → release/${pattern}`);
-  }
+  // Build + package all browsers
+  console.log('Building all browsers and packaging…');
+  await run('pnpm', ['run', 'build:all'], { cwd: root });
 
   console.log(`\nRelease ready: v${target}`);
 }

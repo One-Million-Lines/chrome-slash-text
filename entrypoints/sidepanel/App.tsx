@@ -13,6 +13,8 @@ import { SettingsView } from './components/SettingsView';
 import { DataView } from './components/DataView';
 import { SiteControls } from './components/SiteControls';
 import { ConfirmDialog } from './components/ConfirmDialog';
+import { ReviewPrompt } from './components/ReviewPrompt';
+import { shouldPromptForReview } from '@/src/review/review';
 
 type View = 'list' | 'editor' | 'settings' | 'data' | 'site';
 
@@ -25,10 +27,16 @@ function Shell() {
   const [dirty, setDirty] = useState(false);
   const [pendingNav, setPendingNav] = useState<null | (() => void)>(null);
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  const [showReview, setShowReview] = useState(false);
 
   useEffect(() => {
     applyTheme(library.settings.theme);
   }, [library.settings.theme]);
+
+  // Offer the review prompt once the local usage threshold is reached.
+  useEffect(() => {
+    void shouldPromptForReview().then(setShowReview);
+  }, []);
 
   // Consume a "create from selection" prefill when the panel opens.
   useEffect(() => {
@@ -185,6 +193,8 @@ function Shell() {
           onCancel={() => setPendingNav(null)}
         />
       )}
+
+      {showReview && <ReviewPrompt onClose={() => setShowReview(false)} />}
     </div>
   );
 }

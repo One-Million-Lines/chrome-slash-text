@@ -33,6 +33,7 @@ import {
 } from '../insertion/target';
 import { insertResolved } from '../insertion';
 import { Launcher } from '../launcher/launcher';
+import { recordUsage } from '../review/review';
 import { openFillForm } from '../launcher/fill-form';
 import { t } from '../utils/i18n';
 
@@ -354,6 +355,9 @@ export class ContentController {
         html,
         cursorOffset: plain.cursorOffset,
       });
+
+      // Count each successful snippet insertion toward the local review prompt.
+      void recordUsage();
 
       if (result.fellBackToPlain && entry.format === 'rich') {
         this.notify(t('notifyFormattedBlocked'));

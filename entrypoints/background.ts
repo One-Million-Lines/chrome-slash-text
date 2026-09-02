@@ -7,7 +7,35 @@ import { extractTokens, type ResolvableSnippet } from '@/src/domain/tokens';
 import { foldCase } from '@/src/domain/matching';
 import { KEY_SESSION_PREFILL } from '@/src/storage/keys';
 import { t } from '@/src/utils/i18n';
+import { loadStarterSnippets } from '@/src/domain/starter';
 import type { HostSnapshot } from '@/src/domain/models';
+
+declare const browser: typeof chrome | undefined;
+
+// Cross-browser panel helpers — Chrome/Edge use the sidePanel API while
+// Firefox exposes sidebarAction. We detect at runtime so the same build
+// works in both environments.
+const hasSidePanel = typeof chrome !== 'undefined' && !!(chrome as unknown as Record<string, unknown>).sidePanel;
+const hasSidebar = typeof browser !== 'undefined' && !!(browser as unknown as Record<string, unknown>)?.sidebarAction;
+
+async function openPanel(tabId?: number): Promise<void> {
+  if (hasSidePanel && tabId != null) {
+    try {
+      await (chrome as unknown as { sidePanel: { open(o: object): Promise<void> } }).sidePanel.open({ tabId });
+      return;
+    } catch {
+      // A user-gesture may be required; fall through to sidebar fallback.
+    }
+  }
+  if (hasSidebar) {
+    try {
+      await (browser as unknown as { sidebarAction: { open(): Promise<void> } }).sidebarAction.open();
+      return;
+    } catch {
+      // Ignore.
+    }
+  }
+}
 
 const MENU_SAVE_SELECTION = 'slashtext-save-selection';
 const MENU_OPEN_SEARCH = 'slashtext-open-search';
@@ -24,15 +52,27 @@ export default defineBackground(() => {
     return readyPromise;
   };
 
-  // Open the side panel when the toolbar icon is clicked.
-  chrome.sidePanel
-    ?.setPanelBehavior({ openPanelOnActionClick: true })
-    .catch((err) => console.error('setPanelBehavior failed', err));
+  // Open the side panel when the toolbar icon is clicked (Chrome / Edge).
+  if (hasSidePanel) {
+    chrome.sidePanel
+      ?.setPanelBehavior({ openPanelOnActionClick: true })
+      .catch((err) => console.error('setPanelBehavior failed', err));
+  }
 
   chrome.runtime.onInstalled.addListener(async (details) => {
     await ready();
     registerContextMenus();
     if (details.reason === 'install') {
+      // Auto-install starter snippets so new users have something to try immediately.
+      try {
+        const starters = await loadStarterSnippets();
+        for (const snippet of starters) {
+          await repo.putSnippet(snippet);
+        }
+        await repo.bumpRevision();
+      } catch (err) {
+        console.error('[SlashText] Failed to install starter snippets', err);
+      }
       const url = chrome.runtime.getURL('onboarding.html');
       chrome.tabs.create({ url }).catch((err) => console.error('open onboarding failed', err));
     }
@@ -65,9 +105,7 @@ export default defineBackground(() => {
       await chrome.storage.session
         ?.set({ [KEY_SESSION_PREFILL]: info.selectionText })
         .catch(() => undefined);
-      if (tab?.id != null && chrome.sidePanel?.open) {
-        chrome.sidePanel.open({ tabId: tab.id }).catch((err) => console.error(err));
-      }
+      await openPanel(tab?.id);
     } else if (info.menuItemId === MENU_OPEN_SEARCH && tab?.id != null) {
       chrome.tabs.sendMessage(tab.id, { type: 'launcher:open' }).catch(() => undefined);
     }
@@ -80,14 +118,14 @@ export default defineBackground(() => {
     }
   });
 
-  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-    handleMessage(message)
+  chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    handleMessage(message, sender)
       .then(sendResponse)
       .catch((err) => sendResponse(fail(err instanceof Error ? err.message : String(err))));
     return true; // keep the message channel open for the async response
   });
 
-  async function handleMessage(raw: unknown): Promise<ResponseMessage> {
+  async function handleMessage(raw: unknown, sender?: chrome.runtime.MessageSender): Promise<ResponseMessage> {
     const parsed = requestMessageSchema.safeParse(raw);
     if (!parsed.success) return fail(`Invalid message: ${parsed.error.message}`);
     await ready();
@@ -177,8 +215,11 @@ export default defineBackground(() => {
         await repo.resetAll();
         return ok({ reset: true });
 
-      case 'panel:open':
-        return ok({ opened: false });
+      case 'panel:open': {
+        const tabId = sender?.tab?.id;
+        await openPanel(tabId);
+        return ok({ opened: true });
+      }
 
       case 'selection:consumePrefill': {
         const store = await chrome.storage.session?.get(KEY_SESSION_PREFILL);
