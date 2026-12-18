@@ -26,7 +26,7 @@ Requirements: **Node ≥ 20** and **pnpm**.
 
 ```bash
 pnpm install
-pnpm build          # produces .output/chrome-mv3
+pnpm build          # produces dist/chrome-mv3
 ```
 
 Then load it in Chrome:

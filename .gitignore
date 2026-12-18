@@ -4,6 +4,7 @@ node_modules
 # WXT build output
 dist
 .wxt
+.output/
 
 # Test artifacts
 coverage
@@ -23,3 +24,6 @@ release/*.zip
 .env
 .env.*
 !.env.example
+
+# TypeScript build cache
+*.tsbuildinfo
