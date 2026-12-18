@@ -4,6 +4,11 @@ All notable changes to SlashText are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] — 2026-12-18
+
+### Fixed
+- Ignore generated extension build files and TypeScript caches.
+
 ## [1.3.1] — 2026-12-18
 
 ### Changed
