@@ -4,6 +4,11 @@ All notable changes to SlashText are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/), and the
 project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] — 2026-12-18
+
+### Changed
+- Updated dependencies: TipTap 3.x, TypeScript 7.x, Vitest 5.x, Playwright 1.66.x, eslint, prettier, dompurify, `@types/react`, `@types/node`, `@types/chrome`.
+
 ## [1.0.0] — 2026-07-29
 
 Initial release.
